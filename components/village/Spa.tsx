@@ -11,7 +11,15 @@ export default function Spa() {
   return (
     <section id="spa" className="py-20 lg:py-28 bg-forest text-cream">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
+        <div className="relative isolate overflow-hidden p-6 sm:p-10">
+          {/* Background image */}
+          <img
+            src="/images/kolam.webp"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-72 sm:w-96 max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-40"
+          />
+
           <SectionHead
             dark
             eyebrow="Wellness · The spa"
@@ -19,6 +27,7 @@ export default function Spa() {
           >
             Earth, water and oil. The oldest rituals, thoughtfully practised.
           </SectionHead>
+
           <div className="grid sm:grid-cols-2 gap-4">
             {rituals.map(([t, d]) => (
               <Card key={t} title={t} dark>
@@ -28,7 +37,7 @@ export default function Spa() {
           </div>
         </div>
         <Reveal>
-          <Photo src="spa.jpg" alt="Ayurvana spa treatment space" className="h-[360px] lg:h-[620px]" />
+          <Photo src="spa.jpg" alt="Ayurvana spa treatment space" className="h-[360px] lg:h-[690px]" />
         </Reveal>
       </div>
     </section>
