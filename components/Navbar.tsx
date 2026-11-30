@@ -18,10 +18,11 @@ const dropdowns = [
   {
     label: "Wellness",
     items: [
-      ["Healing programmes", "/wellness"],
+      ["Healing programmes", "/wellness#healing"],
       ["The spa", "/wellness#spa"],
       ["She Health", "/wellness#she"],
       ["Prana Shala", "/wellness#prana"],
+      // ["Therapies", "/therapies"],
     ],
   },
   {
@@ -32,6 +33,9 @@ const dropdowns = [
       ["Sattvic dining", "/experiences#dining"],
       ["Sona Gramam", "/sonagramam#gramam"],
       ["Unwind & explore", "/experiences#experiences"],
+      ["Day trips", "/experiences#beyond"],
+      // ["Our doctors", "/doctors"],
+      // ["Our team", "/teams"],
     ],
   },
   {
@@ -41,18 +45,16 @@ const dropdowns = [
       ["Cottage design", "/sonagramam#cottage-design"],
       ["Bespoke furniture", "/sonagramam#furniture"],
       ["Stay programmes", "/sonagramam#programmes"],
+      ["Children & families", "/stay#children"],
       ["FAQ", "/stay#faq"],
     ],
   },
 ];
 
+// mobile menu shows the same links as the desktop menu
 const mobileLinks = [
   ["Home", "/"],
-  ["Wellness", "/wellness"],
-  ["The village", "/sonagramam"],
-  ["Experiences", "/experiences"],
-  ["A day at Ayurvana", "/day"],
-  ["Stay", "/stay"],
+  ...dropdowns.flatMap((d) => d.items),
   ["Pro Shop", "/experiences#proshop"],
   ["Blog", "/blog"],
   ["Contact", "/contact"],
@@ -273,10 +275,10 @@ export default function Navbar() {
         </small>
         {mobileLinks.map(([label, href]) => (
           <Link
-            key={label}
+            key={href}
             href={href}
             onClick={() => setOpen(false)}
-            className="border-b border-line py-[13px] font-display text-[clamp(25px,6vw,36px)] text-text-dark"
+            className="border-b border-line py-[13px] font-display text-[clamp(19px,5vw,26px)] text-text-dark"
           >
             {label}
           </Link>

@@ -5,15 +5,14 @@ import About from "../components/About";
 import QuoteBand from "../components/QuoteBand";
 import HowItWorks from "../components/HowItWorks";
 import WellnessExperience from "../components/WellnessExperience";
-import PartnersBand from "../components/PartnersBand";
 
 import Packages from "../components/Packages";
-
-
 import Testimonials from "../components/Testimonials";
+import Blog from "../components/Blog";
+
+
 import SpaExperience from "../components/SpaExperience";
 import FAQ from "../components/FAQ";
-import Blog from "../components/Blog";
 import { StatBand, Explore } from "../components/village";
 
 
@@ -22,12 +21,12 @@ export default function Home() {
     <>
       <Head>
         {/* Primary SEO */}
-        <title>Ayurvana Ayurveda | Holistic Healing & Wellness in salem</title>
+        <title>Ayurvana | A village for the body, the mind and the hands, Salem</title>
         <meta
           name="description"
-          content="Experience authentic Ayurvedic healing at Ayurvana — a serene wellness sanctuary in salem offering Panchakarma, Shirodhara, Abhyanga, and personalised holistic treatments."
+          content="Ayurvana, a Sona Health and Wellness Initiative: a treatment village in Salem district, Tamil Nadu. Physician led programmes on ten pillars of care, Sattvic dining, and the craft traditions of Sona Gramam."
         />
-        <meta name="keywords" content="Ayurveda salem, Ayurvedic treatment, Panchakarma, Shirodhara, holistic healing, wellness spa, Ayurvana, herbal therapy" />
+        <meta name="keywords" content="Ayurvana, Ayurveda Salem, naturopathy, Panchakarma, Sona Gramam, Sattvic dining, treatment village, Tamil Nadu" />
         <meta name="author" content="Ayurvana Ayurveda" />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://ayurvanaindia.com/" />
@@ -35,10 +34,10 @@ export default function Home() {
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://ayurvanaindia.com/" />
-        <meta property="og:title" content="Ayurvana Ayurveda | Holistic Healing & Wellness in Slem" />
+        <meta property="og:title" content="Ayurvana | A village for the body, the mind and the hands" />
         <meta
           property="og:description"
-          content="Experience authentic Ayurvedic healing at Ayurvana — personalised treatments for mind, body & spirit. Book your consultation today."
+          content="Ayurveda, naturopathy and the craft traditions of rural Tamil Nadu. Predominantly Ayurvedic. Entirely personal."
         />
         <meta property="og:image" content="https://ayurvanalanding.vercel.app/images/Ayurvana.webp" />
         <meta property="og:locale" content="en_IN" />
@@ -46,8 +45,8 @@ export default function Home() {
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Ayurvana Ayurveda | Holistic Healing & Wellness" />
-        <meta name="twitter:description" content="Authentic Ayurvedic treatments in salem. Personalised care for mind, body & spirit." />
+        <meta name="twitter:title" content="Ayurvana | A village for the body, the mind and the hands" />
+        <meta name="twitter:description" content="Physician led Ayurvedic and naturopathic programmes in a village built for the body, the mind and the hands." />
         <meta name="twitter:image" content="https://ayurvanalanding.vercel.app/images/Ayurvana.webp" />
 
         {/* Schema.org structured data */}
@@ -59,15 +58,16 @@ export default function Home() {
               "@type": "HealthAndBeautyBusiness",
               name: "Ayurvana Ayurveda",
               description:
-                "Authentic Ayurvedic wellness sanctuary offering Panchakarma, Shirodhara, Abhyanga and personalised holistic treatments in salem.",
+                "A treatment village in Salem district offering physician led Ayurvedic, naturopathic and physiotherapy programmes, with Sattvic dining and an art village.",
               url: "https://ayurvanaindia.com",
-              telephone: "+91-413-221-4567",
-              email: "hello@ayurvanaindia.com",
+              telephone: "+91-9442700366",
+              email: "info@ayurvanaindia.com",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "12, Rangapillai Street, White Town",
-                addressLocality: "salem",
-                postalCode: "605001",
+                streetAddress: "Sona Valliappa Campus, Attayampatti - Kakapalayam Rd, Kandarkulamanickam",
+                addressLocality: "Salem",
+                addressRegion: "Tamil Nadu",
+                postalCode: "637504",
                 addressCountry: "IN",
               },
               openingHours: "Mo-Sa 08:00-20:00",
@@ -92,7 +92,7 @@ export default function Home() {
           className="relative bg-fixed bg-center bg-cover"
           style={{
             backgroundImage:
-              "url('/images/bg2.webp')",
+              "url('/images/ayurvana/entrance.jpg')",
           }}
         >
           {/* Darker overlay */}
@@ -136,17 +136,17 @@ export default function Home() {
         <StatBand />
         <Explore />
 
-        <PartnersBand />
 
         
 
         <Packages />
 
-
         <Testimonials />
+        <Blog />
+
+
         {/* <SpaExperience /> */}
         
-        <Blog />
        
       </main>
 

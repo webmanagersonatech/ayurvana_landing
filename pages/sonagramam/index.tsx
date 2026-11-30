@@ -319,15 +319,7 @@ export default function SonaGramaPage() {
                 <motion.p variants={fadeInUp} className="text-[#796c60] leading-relaxed mb-6">
                   Experience the perfect blend of tradition and luxury at SonaGrama, where every treatment is personalized for your unique path to wellness. Our expert practitioners guide you through transformative healing journeys that restore balance and vitality.
                 </motion.p>
-                <motion.button
-                  variants={fadeInUp}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex items-center gap-2 text-[#873f2b] font-semibold hover:text-[#b89a65] transition-colors group"
-                >
-                  Learn More About Us
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </motion.button>
+          
               </div>
               <motion.div
                 variants={scaleIn}

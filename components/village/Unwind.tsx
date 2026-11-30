@@ -1,9 +1,12 @@
 import { Card, Photo, Reveal, SectionHead } from "./ui";
 
 const items = [
-  ["01 / WATER", "The pond", "A natural pond with a stone edge, wooden boat and lanterns in the trees."],
-  ["02 / MOVEMENT", "The track", "One and a half kilometres through the trees, for walking, running or a bullock-cart ride."],
-  ["03 / CULTURE", "The amphitheatre", "Weekly talks from physicians, farmers or artists, with folk music on selected evenings."],
+  ["01 / ARRIVAL", "The bullock cart", "From the gate to reception on arrival, and through the farms at golden hour whenever you like. It sets the pace for everything after."],
+  ["02 / THRESHOLD", "The kolam", "Drawn fresh at every threshold each morning, in rice flour, by the women of the village. Guests who ask are taught to draw their own."],
+  ["03 / WATER", "The pond", "A natural pond with a stone edge, a wooden boat and lanterns in the trees. Rowing is permitted. Hurrying is not."],
+  ["04 / MOVEMENT", "The track", "One and a half kilometres through the trees, lit after dark. Walk it, run it, or let the cart take you round."],
+  ["05 / CULTURE", "The amphitheatre", "A weekly live talk from a physician, a farmer or an artist, folk music some nights, and the stars on all of them."],
+  ["06 / FESTIVALS", "The festivals", "Pongal in the cart yard, Navaratri in the dining hall, Deepavali lamps along the pond."],
 ];
 
 export default function Unwind() {
@@ -11,10 +14,10 @@ export default function Unwind() {
     <section id="experiences" className="py-20 lg:py-28 bg-cream-dark">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
-          eyebrow="Unwind"
-          lead="Time outdoors is part of the experience: quiet movement, open skies and small discoveries close to the village."
+          eyebrow="Sona Gramam · Village living"
+          lead="A dining hall that cooks for your constitution, a pond to be quiet by, a track through the trees and an amphitheatre under the stars."
         >
-          After the last treatment of the day, the village comes out to play.
+          Authentic village living, from the cart at the gate to the lamps on the water.
         </SectionHead>
         <div className="grid lg:grid-cols-2 gap-4">
           <Reveal>

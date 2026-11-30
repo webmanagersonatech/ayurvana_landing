@@ -3,28 +3,28 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 
 const faqs = [
   {
-    q: "What is Ayurveda and how does it help?",
-    a: "Ayurveda is a 5,000-year-old holistic healing system from India that focuses on balancing the body, mind, and spirit. It uses personalised treatments based on your unique constitution (prakriti) to prevent illness and promote longevity.",
+    q: "How does a stay begin?",
+    a: "Every stay begins in a consultation room. Our physicians read your constitution, your history and your reports: pulse, tongue, history and an hour with the physician before the first treatment. They then write a programme of Ayurvedic, naturopathic and physiotherapy treatment that runs through your days here.",
   },
   {
-    q: "How do I know which treatment is right for me?",
-    a: "We begin every journey with a comprehensive Ayurvedic consultation. Our physician will assess your dosha balance, current health concerns, and wellness goals before recommending a treatment plan tailored specifically for you.",
+    q: "How long should I stay?",
+    a: "Treatment works in courses, not sessions. Programmes run seven, fourteen or twenty one nights, sequenced so the body is cleansed before it is rebuilt. Twenty one nights is the stay we recommend.",
   },
   {
-    q: "How long does a typical treatment session last?",
-    a: "Sessions range from 45 minutes for focused treatments like shirodhara to 90 minutes for full-body Panchakarma therapies. We also offer multi-day intensive programmes for deeper healing.",
+    q: "Can I continue my regular medication?",
+    a: "Yes. Ayurvana offers supportive and complementary care under qualified practitioners, and guests on prescribed medication continue it unless their treating physician advises otherwise. Nothing is stopped without a doctor's word. Outcomes vary between individuals.",
   },
   {
-    q: "Are your practitioners certified?",
-    a: "Yes. All our therapists are certified Ayurvedic practitioners with formal training from accredited institutions. Our physician holds an MD in Ayurvedic Medicine with over 15 years of clinical experience.",
+    q: "Can I bring my children?",
+    a: "Children are welcome. Those aged eight and above have a play area of their own, their own menu and a short list of gentle therapies, and they stay in the room with their parents. A parent is present for every therapy, and a parent or guardian signs a pre authorisation before arrival.",
   },
   {
-    q: "Can I continue my regular medication alongside Ayurvedic treatments?",
-    a: "Absolutely. Ayurveda works complementarily with modern medicine. Please inform our physician about any medications during your consultation so we can design a safe and effective treatment plan.",
+    q: "What will I eat?",
+    a: "The kitchen cooks Sattvic: fresh, seasonal, lightly spiced and without onion, garlic or anything that has sat in a tin. Your physician's notes reach the cook before you do, so there is a menu per guest, not per table.",
   },
   {
-    q: "Do you offer packages for wellness retreats?",
-    a: "Yes, we offer curated 3-day, 7-day, and 14-day wellness retreat packages combining treatments, yoga, meditation, and Ayurvedic diet guidance. Contact us for customised retreat planning.",
+    q: "How do I reach Ayurvana?",
+    a: "Ayurvana is at Sona Valliappa Campus, Attayampatti - Kakapalayam Road, Kandarkulamanickam, Tamil Nadu 637504. The nearest airport is Salem (SXV), and transfers are available on request.",
   },
 ];
 
@@ -144,7 +144,7 @@ export default function FAQ() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.6 }}
-      className="pb-8 bg-cream-light"
+      className="py-8 bg-cream-light"
       id="faq"
     >
       <div className="max-w-7xl mx-auto px-6">

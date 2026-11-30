@@ -1,17 +1,18 @@
 import { Card, Photo, Reveal, SectionHead } from "./ui";
 
 const rooms = [
-  ["rooms-standard.jpg", "Two-storey guest accommodation", "Standard rooms", "Thoughtful rooms by the water, with shared and private occupancy options.", "From ₹6,000 per person / night"],
+  ["rooms-standard.jpg", "Two-storey guest accommodation", "Rooms", "About 600 sq ft, sleeping up to five, so families stay together.", "From ₹6,000 per person / night"],
   ["rooms-balcony.jpg", "Guest room exterior", "Balcony rooms", "Eight of the eighteen rooms open onto balconies over the water.", "Tariff by occupancy"],
-  ["cottage-exterior.jpg", "Private cottage exterior", "Private cottages", "A house-like stay with living space, bedroom and open-air bathing concept.", "Tariff on request"],
-  ["she-room.jpg", "She Room accommodation wing", "She Room & He Room", "Shared, single-gender accommodation for individual guests.", "₹4,500 per bed / night"],
+  ["cottage-exterior.jpg", "Private cottage exterior", "Private cottages", "A living room on a raised timber platform, an indoor bath and an open air bath under a pergola, on Athangudi tiles handmade in Chettinad.", "Tariff on request"],
+  ["she-room.jpg", "She Room accommodation wing", "She Room & He Room", "For those travelling alone: a bed in a shared, single gender room.", "₹4,500 per bed / night"],
 ];
 const tariff = [
-  ["She Room and He Room", "Per bed, shared room", "₹4,500"],
+  ["She Room and He Room", "Per bed, shared single gender room", "₹4,500"],
   ["Room, shared occupancy", "Per person", "₹6,000"],
   ["Room, double occupancy", "Per room, two guests", "₹12,000"],
   ["Room, single occupancy", "Per room, one guest", "₹13,000"],
   ["Premium room", "Balcony, terrace, private garden", "From ₹15,600"],
+  ["Private cottage", "A house of your own, open air bath", "On request"],
 ];
 
 export default function Stay() {
@@ -19,12 +20,10 @@ export default function Stay() {
     <section id="stay" className="py-20 lg:py-28 bg-cream-light">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
-          eyebrow="Rooms & accommodation"
-          lead="Eighteen rooms, approximately 600 sq ft, with capacity for up to five guests. Eight rooms open onto balconies over the water. Premium rooms include a balcony, terrace and small private garden."
+          eyebrow="Rooms, cottages and tariffs"
+          lead="Rooms are about 600 sq ft and sleep up to five, so families stay together; eight open onto balconies over the water, and the premium rooms add a terrace and a small private garden. The cottages are for guests who want a house rather than a room. For those travelling alone, the She Room and He Room offer a bed in a shared, single gender room."
         >
-          Room for rest.
-          <br />
-          <span className="title-accent">Space to reconnect.</span>
+          Room for <span className="title-accent">everyone.</span>
         </SectionHead>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {rooms.map(([img, alt, t, d, price], i) => (
@@ -64,8 +63,10 @@ export default function Stay() {
          </div>
         </Reveal>
         <p className="mt-6 text-xs text-text-light max-w-3xl leading-relaxed">
-          All tariffs exclude GST. Premium rooms are approximately 20% above the single-occupancy tariff. Treatments,
-          consultations and spa therapies are charged separately on prescription.
+          All tariffs exclude GST. Premium rooms are priced about 20% above the single occupancy tariff. Treatments,
+          consultations and therapies are charged separately on prescription. The cottages come in four tile
+          colourways: Palace Verde, Blossom Terracotta, Leaf and Petal Grey, with teak furniture and block printed
+          panels made for Ayurvana.
         </p>
       </div>
     </section>

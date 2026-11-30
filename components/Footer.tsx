@@ -18,18 +18,25 @@ const exploreLinks = [
   { label: "The spa", href: "/wellness#spa" },
   { label: "She Health", href: "/wellness#she" },
   { label: "Prana Shala", href: "/wellness#prana" },
+  // { label: "Therapies", href: "/therapies" },
   { label: "A day at Ayurvana", href: "/day" },
+  // { label: "Our doctors", href: "/doctors" },
+  // { label: "Our team", href: "/teams" },
 ];
 
 const discoverLinks = [
   { label: "Rooms & cottages", href: "/stay" },
+  { label: "Cottage design", href: "/sonagramam#cottage-design" },
+  { label: "Bespoke furniture", href: "/sonagramam#furniture" },
+  { label: "Stay programmes", href: "/sonagramam#programmes" },
+  { label: "Children & families", href: "/stay#children" },
   { label: "The village", href: "/sonagramam#village" },
   { label: "Sona Gramam", href: "/sonagramam#gramam" },
   { label: "Sattvic dining", href: "/experiences#dining" },
   { label: "Unwind & explore", href: "/experiences#experiences" },
+  { label: "Day trips", href: "/experiences#beyond" },
   { label: "Pro Shop", href: "/experiences#proshop" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+
 ];
 
 const socialLinks = [
@@ -104,8 +111,14 @@ export default function Footer() {
             </Link>
 
             <p className="text-white/60 text-sm leading-relaxed max-w-xs">
-              Natural healing and holistic wellness in the heart of Salem.
+              Come for the treatment.
+              <br />
+              <span className="text-gold-light">Stay for the village.</span>
+              <br />
+              Leave as someone you recognise.
             </p>
+
+
 
             <div className="flex gap-3">
               {socialLinks.map((social) => (
@@ -195,7 +208,7 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 <FaLeaf className="text-gold-light text-lg shrink-0" />
                 <span className="text-xs text-white/40 italic">
-                  &ldquo;Balance in body, mind &amp; soul&rdquo;
+                  &ldquo;The kolam at every threshold is drawn fresh each morning. So, we believe, should a life be.&rdquo;
                 </span>
               </div>
             </div>

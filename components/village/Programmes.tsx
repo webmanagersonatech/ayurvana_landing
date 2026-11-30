@@ -2,14 +2,24 @@ import { useState } from "react";
 import { Card, Photo, Reveal, SectionHead } from "./ui";
 
 const stays = [
-  { label: "7 nights", duration: "07 NIGHTS", title: "The reset", copy: "Consultation, daily treatments, Sattvic diet and the full Sona Gramam programme. An introduction to the Ayurvana approach." },
-  { label: "14 nights", duration: "14 NIGHTS", title: "The course", copy: "A more complete programme focused on one concern, such as metabolic health, blood pressure, gut health or She Health. Progress is followed through the stay." },
-  { label: "21 nights +", duration: "21 NIGHTS AND BEYOND", title: "The transformation", copy: "A longer stay is recommended for full Panchakarma, rejuvenation and the development of a daily rhythm to take home. Programme suitability is determined by your physician." },
+  { label: "7 nights", duration: "ONE SEVEN · NIGHTS", title: "The reset", copy: "Consultation, daily treatments, the Sattvic kitchen and the run of Sona Gramam. Long enough to learn the method and to feel it take." },
+  { label: "14 nights", duration: "TWICE SEVEN · NIGHTS", title: "The course", copy: "A full programme on one of the ten pillars, from pain to sports medicine, measured on the first morning and again on the last." },
+  { label: "21 nights", duration: "THRICE SEVEN · NIGHTS", title: "The transformation", copy: "Panchakarma in full, rejuvenation after it, and a daily rhythm that has had time to become your own. The stay we recommend." },
 ];
 const audiences = [
-  ["FOR TEAMS", "Corporate retreats", "Eighteen rooms, a 10,000 sq ft hall and an amphitheatre provide a setting for leadership offsites, with wellbeing programmes alongside the agenda."],
-  ["FOR INTERNATIONAL GUESTS", "Health tourism", "Customised packages for international guests, potentially including transfers, a personal physician, craft experiences and day trips."],
-  ["PARTNERSHIP", "WeUsThem, Canada", "A memorandum of understanding to bring guests from North America for Ayurvedic and wellness programmes."],
+  ["FOR TEAMS", "Corporate retreats", "Seven night programmes for leadership teams, built around stress care, mindset engineering and the Gramam workshops."],
+  ["FOR INTERNATIONAL GUESTS", "Health tourism", "Longer stays for guests from abroad, with airport transfers, visa letters and a physician's report to carry home."],
+  ["PARTNERSHIP", "WeUsThem", "Our memorandum of understanding brings international guests to Ayurvana."],
+];
+
+const sevens = [
+  ["1", "Sapta Rishi", "The seven sages of the sky"],
+  ["2", "Sapta Chakra", "The seven centres of the body"],
+  ["3", "Sapta Dhatu", "The seven tissues of Ayurveda"],
+  ["4", "Saptapadi", "The seven steps of a marriage"],
+  ["5", "Sapta Swara", "The seven notes of the scale"],
+  ["6", "Sapta Puri", "The seven sacred cities"],
+  ["7", "Sapta Loka", "The seven worlds above"],
 ];
 
 export default function Programmes() {
@@ -19,13 +29,26 @@ export default function Programmes() {
     <section id="programmes" className="py-20 lg:py-28 bg-cream">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
-          eyebrow="Stay longer"
-          lead="Ayurvedic treatment works best as a course rather than a single session. Explore the intended stay lengths below; individual plans are set after consultation."
+          eyebrow="Stay longer · Seven · Fourteen · Twenty one"
+          lead="A stay at Ayurvana is encouraged in sevens, and the reason is older than the resort. Seven is the number India has always used to mark a thing as whole. Count the sages, the chakras, the notes of the scale, the steps a bride and groom take together. Ayurveda counts seven as well, and that is where the arithmetic of a stay here begins."
         >
-          A weekend rests you.
+          Nothing in the Shastras
           <br />
-          <span className="title-accent">Three weeks change you.</span>
+          <span className="title-accent">is counted by accident.</span>
         </SectionHead>
+        <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 mb-10 text-center">
+          {sevens.map(([n, t, d]) => (
+            <li key={t} className="border border-line rounded-2xl p-4 bg-cream-light">
+              <span className="font-serif text-2xl text-forest-light">{n}</span>
+              <b className="block font-serif font-normal text-lg">{t}</b>
+              <small className="text-xs text-text-muted">{d}</small>
+            </li>
+          ))}
+        </ol>
+        <div className="grid md:grid-cols-2 gap-4 mb-10">
+          <Card title="Seven tissues, seven days">Ayurveda holds the body to be built of seven dhatus, each one nourished from the one before it. The classical texts describe that nourishment travelling through them over days rather than hours, which is why treatment has always been counted in weeks and not in appointments.</Card>
+          <Card title="The number of the seeker">In Vedic numerology seven belongs to Ketu, which rules reflection, detachment and the turn inwards. It is read as a number of seeking rather than of getting, and of good fortune earned rather than given. A fitting number for a place people come to for themselves.</Card>
+        </div>
         <div role="tablist" aria-label="Stay length" className="flex flex-wrap gap-2 mb-8">
           {stays.map((t, n) => (
             <button

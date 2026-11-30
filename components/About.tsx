@@ -2,27 +2,6 @@ import { motion } from "framer-motion";
 import { photos, lineArt } from "./siteImages";
 
 export default function About() {
-  const pillars = [
-    {
-      number: "01",
-      tag: "Heal",
-      title: "Heal",
-      desc: "Personalised Ayurvedic and naturopathic programmes guided by qualified practitioners, with care shaped around the individual.",
-    },
-    {
-      number: "02",
-      tag: "Unwind",
-      title: "Unwind",
-      desc: "A natural pond, a 1.5 km track, an amphitheatre beneath the stars and food prepared with your programme in mind.",
-    },
-    {
-      number: "03",
-      tag: "Belong",
-      title: "Belong",
-      desc: "Sona Gramam brings guests closer to regional craft through pottery, weaving, painting, workshops and artisan encounters.",
-    },
-  ];
-
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0 },
@@ -120,7 +99,7 @@ export default function About() {
           >
             {/* Background image */}
             <div
-              className="absolute inset-0 pointer-events-none opacity-[0.05] z-0"
+              className="absolute inset-0 pointer-events-none opacity-[0.13] z-0"
               style={{
                 backgroundImage: "url('/images/bgimage-4.png')",
                 backgroundSize: "60%",
@@ -132,48 +111,35 @@ export default function About() {
             <div className="relative z-10">
               {/* Eyebrow */}
               <motion.div className="mb-4" variants={fadeInUp}>
-                <span className="section-label">A different kind of retreat</span>
+                <span className="section-label">Why Ayurvana</span>
               </motion.div>
 
               {/* Heading */}
-              <motion.h2
-                className="section-title mb-10"
-                variants={fadeInUp}
-              >
-                Come for the treatment.
+              <motion.h2 className="section-title mb-8" variants={fadeInUp}>
+                Every hotel offers the same
                 <br />
-                <span className="title-accent">Stay for the village.</span>
+                luxury. Ayurvana offers
+                <br />
+                <span className="title-accent">an experience of a kind.</span>
               </motion.h2>
 
-            
-
-              {/* Pillars */}
-              <motion.div className="space-y-6" variants={staggerContainer}>
-                {pillars.map((item) => (
-                  <motion.div
-                    key={item.number}
-                    variants={fadeInUp}
-                    className="flex items-start gap-4 pt-5 border-t border-line"
-                  >
-                    <div className="shrink-0 w-12">
-                      <p className="font-serif text-2xl text-forest-light leading-none">
-                        {item.number}
-                      </p>
-                      <p className="text-xs tracking-[0.2em] uppercase text-text-light mt-1.5">
-                        {item.tag}
-                      </p>
-                    </div>
-
-                    <motion.div
-                      whileHover={{ x: 4 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                    >
-                      <h3 className="card-title mb-1.5">{item.title}</h3>
-                      <p className="card-text">{item.desc}</p>
-                    </motion.div>
-                  </motion.div>
-                ))}
-              </motion.div>
+              {/* Paragraph */}
+              <motion.p
+                className="card-text text-base leading-relaxed text-justify"
+                variants={fadeInUp}
+              >
+                Luxury has become standardised: the same marble, the same spa
+                menu, the same view of nothing in particular. Ayurvana is a
+                treatment village first and a resort second. Guests arrive
+                tired, medicated and overstimulated. Our physicians read them,
+                prescribe for them and measure them, through programmes built
+                on ten pillars of care, from the knee and the gut to the mind
+                and the heart. They leave relaxed, reset and stress free, with
+                changes they can read in their own numbers. And because it is a
+                village, authentically Indian and naturally equipped, the
+                healing happens among laterite, jute, brass and clay, with a
+                bullock cart at the gate and a kolam at every door.
+              </motion.p>
             </div>
           </motion.div>
         </div>

@@ -3,14 +3,14 @@ import { Card, Reveal, SectionHead } from "./ui";
 import { IMG } from "./ui";
 
 const slides = [
-  { img: "dining-hall.jpg", alt: "Central dining hall view", tag: "01 / The gathering place", title: "The heart of the village.", text: "A generous shared table beneath a canopy of natural texture. Dining is a daily ritual, not simply a service." },
-  { img: "dining-tables.jpg", alt: "Long dining tables", tag: "02 / Together at the table", title: "Good food. Good company.", text: "Long tables invite guests to slow down, share a meal and become part of the village rhythm." },
-  { img: "dining-evening.jpg", alt: "Dining hall in evening light", tag: "03 / After sundown", title: "Let the evening linger.", text: "Warm light, considered food and an unhurried close to the day." },
+  { img: "dining-hall.jpg", alt: "Central dining hall view", tag: "01 / The dining hall", title: "The heart of the village.", text: "Long tables under a jute canopy, a skylight down the spine, a lotus bowl at the centre." },
+  { img: "dining-tables.jpg", alt: "Long dining tables", tag: "02 / Your physician's notes", title: "Your notes reach the cook before you do.", text: "Fresh, seasonal, lightly spiced Sattvic cooking, written to your chart." },
+  { img: "dining-evening.jpg", alt: "Dining hall in evening light", tag: "03 / Dinner before dark", title: "Light, early and unhurried.", text: "Eaten before dark, as Ayurveda has always advised." },
 ];
 const points = [
-  ["Seasonal produce", "Millets and ingredients from farms around the village."],
-  ["Considered menus", "Food planned around the guest's programme and constitution."],
-  ["Unhurried evenings", "Light, early dining as part of the daily rhythm."],
+  ["Millets and seasonal produce", "From the farms around the village."],
+  ["Cooked to your dosha", "A menu per guest, not per table."],
+  ["Dinner before dark", "Light, early and unhurried."],
 ];
 
 export default function Dining() {
@@ -22,9 +22,9 @@ export default function Dining() {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Sattvic dining"
-          lead="A 10,000 sq ft dining hall with long tables beneath a jute canopy. The kitchen focuses on fresh, seasonal, lightly spiced Sattvic food, with menus guided by each guest's physician's notes."
+          lead="The dining hall is the heart of the village: long tables under a jute canopy, a skylight down the spine, a lotus bowl at the centre. The kitchen cooks Sattvic, fresh, seasonal, lightly spiced and without onion, garlic or anything that has sat in a tin. Your physician's notes reach the cook before you do."
         >
-          Food that follows the rhythm of your care.
+          Ten thousand square feet of Sattvic dining with curated menus to aid your treatment.
         </SectionHead>
         <Reveal>
           <div className="relative h-[380px] sm:h-[500px] overflow-hidden rounded-2xl bg-forest-dark">

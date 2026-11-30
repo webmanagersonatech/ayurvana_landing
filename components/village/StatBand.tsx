@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
-const stats = [
-  { value: 18, label: "Guest rooms", suffix: "" },
-  { value: 10000, label: "Sattvic dining hall", suffix: " sq ft" },
-  { value: 1.5, label: "Walking & jogging track", suffix: " km", decimal: true },
-  { value: 21, label: "Recommended extended stay", suffix: " nights" },
+const stats: { value?: number; text?: string; label: string; suffix?: string; decimal?: boolean }[] = [
+  { value: 18, label: "Rooms, 8 with balconies" },
+  { value: 10000, label: "Sq ft Sattvic dining hall" },
+  { value: 1.5, label: "Jogging track and pond", suffix: " km", decimal: true },
+  { text: "Weekly", label: "Live talks at the amphitheatre" },
 ];
 
 function Counter({ value, suffix, decimal }: { value: number; suffix: string; decimal?: boolean }) {
@@ -47,7 +47,11 @@ export default function StatBand() {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
         {stats.map((s) => (
           <div key={s.label}>
-            <Counter value={s.value} suffix={s.suffix} decimal={s.decimal} />
+            {s.text ? (
+              <strong className="font-serif text-4xl lg:text-5xl text-forest font-normal">{s.text}</strong>
+            ) : (
+              <Counter value={s.value ?? 0} suffix={s.suffix ?? ""} decimal={s.decimal} />
+            )}
             <p className="mt-2 text-xs tracking-[0.2em] uppercase text-text-muted">{s.label}</p>
           </div>
         ))}

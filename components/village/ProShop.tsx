@@ -1,10 +1,12 @@
 import { Card, Photo, Reveal } from "./ui";
 
 const items = [
-  ["Skin & body", "Herbal moisturiser, face wash, organic skin care and Abhyanga oils."],
-  ["Colour, naturally", "Herbal hair dye, herbal nail paint and natural pigment kits."],
-  ["Practice", "Yoga wear, natural-fibre mats and oil-pulling kits."],
-  ["Health & craft", "Herbal teas, prescribed take-home kits, regional sarees and handmade objects."],
+  ["Skin and body", "Herbal moisturiser · Herbal face wash · Organic skin care · Abhyanga and hair oils"],
+  ["Colour, naturally", "Herbal hair dye · Herbal nail paint · Natural pigment kits from Sona Gramam"],
+  ["Practice", "Non synthetic yoga wear · Natural fibre yoga mats · Oil pulling and tongue cleaning kits"],
+  ["Health care", "Classical Ayurvedic formulations · Herbal teas and churnas · Prescribed take home kits"],
+  ["From the bazaar", "Konganapuram and Yellamballi sarees · Ooty oils · Channapatna toys"],
+  ["Made by you", "Your own pottery, prints and canvases, packed and shipped home"],
 ];
 
 export default function ProShop() {
@@ -20,8 +22,8 @@ export default function ProShop() {
             What you use here, you can keep using at home.
           </h2>
           <p className="mt-5 text-sm sm:text-base text-text-muted leading-relaxed">
-            The Pro Shop brings together products used in the treatment rooms, yoga spaces and kitchen. Organic, herbal
-            and naturally made wherever the craft allows.
+            Everything in the Pro Shop has first been used in our treatment rooms, our yoga shalas and our kitchen.
+            Organic, herbal and free of synthetic ingredients wherever the craft allows. A stay should not end at the gate.
           </p>
           <div className="grid sm:grid-cols-2 gap-4 mt-8">
             {items.map(([t, d]) => (

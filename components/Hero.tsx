@@ -26,7 +26,7 @@ const italiana = Italiana({ subsets: ["latin"], weight: "400" });
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 
 // Where the hero links go. Change these to match your pages and section ids.
-const links = { wellness: "/sonagramam", stay: "#packages", discover: "/sonagramam" };
+const links = { wellness: "/wellness", stay: "/stay", discover: "#about" };
 
 // Today's date in the visitor's local time (YYYY-MM-DD)
 const getToday = () => {
@@ -124,7 +124,7 @@ export default function Hero() {
             <p
               className={`m-0 text-[13px] font-semibold uppercase leading-normal tracking-[0.24em] text-[#ead6b8] delay-[450ms] max-[701px]:text-[10px] ${rise}`}
             >
-              A Sona Star Initiative <span className="px-[7px] text-[#d0ad79]">·</span> Salem, Tamil Nadu
+              A Sona Health and Wellness Initiative <span className="px-[7px] text-[#d0ad79]">·</span> Salem, Tamil Nadu
             </p>
 
             <h1
@@ -144,8 +144,7 @@ export default function Hero() {
             <p
               className={`mb-0 mt-5 max-w-[470px] text-[14px] leading-[1.8] tracking-[0.025em] text-[rgba(255,248,239,.82)] delay-[900ms] max-[701px]:mt-[15px] max-[701px]:text-[12px] ${rise}`}
             >
-              Where physician-led care, restorative rituals and living craft traditions come
-              together.
+              Ayurveda, naturopathy and the craft traditions of rural Tamil Nadu.
             </p>
 
             <div

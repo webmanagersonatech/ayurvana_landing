@@ -15,3 +15,5 @@ export { default as Furniture } from "./Furniture";
 export { default as Programmes } from "./Programmes";
 export { default as ProShop } from "./ProShop";
 export { default as Explore } from "./Explore";
+export { default as Pillars } from "./Pillars";
+export { default as Children } from "./Children";

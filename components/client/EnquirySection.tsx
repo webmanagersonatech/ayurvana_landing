@@ -63,7 +63,7 @@ export default function EnquirySection() {
           <p className="mt-[35px] text-xs leading-[1.8] text-[#d7c8b9]">
             Ayurvana
             <br />
-            A Sona Star Initiative
+            A Sona Health and Wellness Initiative
             <br />
             Salem District, Tamil Nadu, India
           </p>

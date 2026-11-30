@@ -26,7 +26,7 @@ export default function ClientHero() {
 
       <div className="relative z-[1] mx-auto flex w-[calc(100%-38px)] max-w-[780px] flex-col items-center justify-center px-0 pb-[90px] pt-[86px] text-center sm:w-[min(820px,calc(100%-48px))] sm:pb-16 sm:pt-[82px]">
         <div className="font-dm text-[9px] font-semibold uppercase tracking-[0.28em] text-[#f0dfc8]">
-          A Sona Star Initiative <span className="px-[7px] text-[#d0ad79]">·</span> Salem, Tamil Nadu
+          A Sona Health and Wellness Initiative <span className="px-[7px] text-[#d0ad79]">·</span> Salem, Tamil Nadu
         </div>
 
         <h1

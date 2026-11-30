@@ -360,7 +360,7 @@ export default function ContactPage() {
                   Chat with us
                 </a>
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+919442700366"
                   className="inline-flex items-center gap-2 px-6 py-3 border border-[#873f2b] text-[#873f2b] hover:bg-[#873f2b] hover:text-white transition-colors"
                 >
                   <Phone className="w-5 h-5" />

@@ -16,7 +16,7 @@ module.exports = {
         forest: "#873F2B",         // --clay (primary)
         "forest-light": "#A85B42", // --clay2
         "forest-dark": "#2C211C",  // --dark
-        sage: "#66715A",           // --sage
+        sage: "#2c3b1d",           // --sage
         gold: "#B89A65",           // --gold
         "gold-light": "#E0C08E",
         "gold-dark": "#9A7F4F",
