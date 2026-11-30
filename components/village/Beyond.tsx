@@ -4,8 +4,8 @@ import { IMG, SectionHead } from "./ui";
 const trips = [
   ["100 km", "Hogenakkal Falls", "The Cauvery over black rock, coracles into the spray. A full day.", "hogenakkal.png"],
   ["55 km", "A picnic at Mettur", "The dam, the reservoir and a hamper in the park. Half a day.", "mettur.png"],
-  ["45 km", "Tiruchengode", "1,156 steps to the Arthanareeswarar Temple. Climb at dawn.", "tiruchengode.png"],
-  ["40 km", "Ayodhyapattinam", "The Kothandaramar Temple and its musical pillars. An hour away.", "ayodhyapattinam.png"],
+  ["45 km", "Tiruchengode", "1,156 steps to the Arthanareeswarar Temple. Climb at dawn.", "ayodhyapattinam.png"],
+  ["40 km", "Ayodhyapattinam", "The Kothandaramar Temple and its musical pillars. An hour away.", "tiruchengode.png"],
 ];
 
 const notes = [
