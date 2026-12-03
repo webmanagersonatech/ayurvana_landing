@@ -15,7 +15,7 @@ const pillars: [string, string, string, string, string][] = [
 
 export default function Pillars() {
   return (
-    <section id="pillars" className="py-20 lg:py-28 bg-sage text-cream">
+    <section id="pillars" className="py-20 lg:py-28 bg-[#27352F] text-cream">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           dark

@@ -14,6 +14,7 @@ import Blog from "../components/Blog";
 import SpaExperience from "../components/SpaExperience";
 import FAQ from "../components/FAQ";
 import { StatBand, Explore } from "../components/village";
+import PillarsWheel from "../components/PillarsWheel";
 
 
 export default function Home() {
@@ -134,6 +135,7 @@ export default function Home() {
 
 
         <StatBand />
+        <PillarsWheel />
         <Explore />
 
 
