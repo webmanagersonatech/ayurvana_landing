@@ -20,7 +20,7 @@ export default function Pillars() {
         <SectionHead
           dark
           eyebrow="The ten pillars of care"
-          lead="From the knee that will not bend to the mind that will not stop, each pillar is a programme of Ayurvedic, naturopathic and physiotherapy treatment drawn from the catalogue, prescribed after consultation and measured through the stay."
+          lead=""
         >
           Ten pillars. Every programme at Ayurvana is built on one of them, and most on several.
         </SectionHead>
