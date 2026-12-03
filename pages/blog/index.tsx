@@ -45,7 +45,7 @@ export default function BlogIndex() {
       </Head>
 
       {/* Hero */}
-      <section className="relative bg-forest-dark pt-32 pb-20 overflow-hidden">
+      <section className="on-dark relative bg-forest-dark pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <svg width="100%" height="100%" viewBox="0 0 800 400" fill="none" preserveAspectRatio="xMidYMid slice">
             <path d="M800 0C800 0 700 40 660 100C620 160 600 240 560 300C520 360 440 400 400 400C400 400 500 360 540 300C580 240 600 160 640 100C680 40 800 0 800 0Z" fill="#b89a65" />
@@ -59,8 +59,8 @@ export default function BlogIndex() {
             <span className="text-cream">Blog</span>
           </nav>
           <motion.div initial="hidden" animate="visible" variants={fadeInUp} transition={{ duration: 0.5 }}>
-            <span className="section-label text-gold-light">The AyurVana Journal</span>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mt-3 leading-tight max-w-2xl">
+            <span className="section-label">The AyurVana Journal</span>
+            <h1 className="heading-1 mt-3 max-w-2xl">
               Stories &amp; wisdom for a balanced life
             </h1>
             
@@ -103,7 +103,7 @@ export default function BlogIndex() {
         <div className="max-w-7xl mx-auto px-6">
           {filteredPosts.length === 0 ? (
             <div className="text-center py-24">
-              <p className="text-text-muted">No articles found. Try a different search or category.</p>
+              <p className="card-text">No articles found. Try a different search or category.</p>
             </div>
           ) : (
             <>
@@ -139,10 +139,10 @@ export default function BlogIndex() {
                           <Clock className="w-3 h-3" /> {featured.readTime}
                         </span>
                       </div>
-                      <h2 className="font-serif text-2xl md:text-3xl font-semibold text-text-dark mb-4 leading-snug group-hover:text-forest transition-colors">
+                      <h2 className="card-title mb-4 group-hover:text-forest transition-colors">
                         {featured.title}
                       </h2>
-                      <p className="text-text-muted leading-relaxed mb-6">{featured.excerpt}</p>
+                      <p className="card-text mb-6">{featured.excerpt}</p>
                       <span className="text-forest text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all w-fit">
                         Read article
                         <ArrowRight className="w-4 h-4" />
@@ -183,10 +183,10 @@ export default function BlogIndex() {
                           </span>
                           <span className="text-text-light text-xs">{post.readTime}</span>
                         </div>
-                        <h3 className="font-serif text-lg font-semibold text-text-dark mb-2 leading-snug group-hover:text-forest transition-colors">
+                        <h3 className="card-title mb-2 group-hover:text-forest transition-colors">
                           {post.title}
                         </h3>
-                        <p className="text-text-muted text-sm leading-relaxed mb-4">{post.excerpt}</p>
+                        <p className="card-text mb-4">{post.excerpt}</p>
                         <div className="flex items-center justify-between">
                           <span className="text-text-light text-xs">{post.date}</span>
                           <span className="text-forest text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">

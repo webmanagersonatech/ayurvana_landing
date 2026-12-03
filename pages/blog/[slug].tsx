@@ -56,7 +56,7 @@ export default function BlogPostPage({ post, related }: Props) {
   if (router.isFallback) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center bg-cream">
-        <p className="text-text-muted">Loading article...</p>
+        <p className="card-text">Loading article...</p>
       </div>
     );
   }
@@ -77,7 +77,7 @@ export default function BlogPostPage({ post, related }: Props) {
       </div>
 
       {/* Hero */}
-      <section className="relative bg-forest-dark pt-32 pb-14 overflow-hidden">
+      <section className="on-dark relative bg-forest-dark pt-32 pb-14 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-6">
           <nav className="flex items-center gap-2 text-sm text-cream/50 mb-8 flex-wrap">
             <Home className="w-3.5 h-3.5" />
@@ -90,13 +90,13 @@ export default function BlogPostPage({ post, related }: Props) {
 
           <motion.div initial="hidden" animate="visible" variants={fadeInUp} transition={{ duration: 0.5 }}>
             <div className="flex items-center gap-3 mb-5">
-              <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
+              <span className="section-label">
                 {post.category}
               </span>
               <span className="w-8 h-px bg-gold/40" />
             </div>
 
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-white leading-[1.15] tracking-tight">
+            <h1 className="heading-1">
               {post.title}
             </h1>
 
@@ -172,15 +172,15 @@ export default function BlogPostPage({ post, related }: Props) {
                     {block.heading && (
                       <h2
                         id={id}
-                        className="font-serif text-2xl font-semibold text-text-dark mb-4 scroll-mt-28"
+                        className="card-title mb-4 scroll-mt-28"
                       >
                         {block.heading}
                       </h2>
                     )}
 
                     <p
-                      className={`text-text-muted leading-[1.85] text-[1.05rem] ${i === 0
-                          ? "first-letter:font-serif first-letter:text-6xl first-letter:font-semibold first-letter:text-forest first-letter:mr-3 first-letter:float-left first-letter:leading-[0.8] first-letter:mt-1"
+                      className={`section-lead !mt-0 !max-w-none ${i === 0
+                          ? "first-letter:font-serif first-letter:text-6xl first-letter:text-forest first-letter:mr-3 first-letter:float-left first-letter:leading-[0.8] first-letter:mt-1"
                           : ""
                         }`}
                     >
@@ -213,7 +213,7 @@ export default function BlogPostPage({ post, related }: Props) {
 
               {headings && headings.length > 1 && (
                 <div className="bg-cream-light rounded-2xl p-6 card-hover">
-                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-forest-light mb-4">
+                  <span className="section-label !flex items-center gap-2 mb-4">
                     <List className="w-3.5 h-3.5" />
                     In this article
                   </span>
@@ -223,7 +223,7 @@ export default function BlogPostPage({ post, related }: Props) {
                       <li key={h.id}>
                         <a
                           href={`#${h.id}`}
-                          className="text-sm text-text-muted hover:text-forest transition-colors leading-snug block"
+                          className="card-text hover:text-forest transition-colors block"
                         >
                           {h.text}
                         </a>
@@ -240,15 +240,15 @@ export default function BlogPostPage({ post, related }: Props) {
                   className="w-14 h-14 rounded-full object-cover mb-4"
                 />
 
-                <h3 className="font-serif text-lg font-semibold text-text-dark">
+                <h3 className="card-title">
                   {post.author.name}
                 </h3>
 
-                <p className="text-forest-light text-xs font-semibold uppercase tracking-wide mb-3">
+                <p className="section-label !block mb-3">
                   {post.author.role}
                 </p>
 
-                <p className="text-text-muted text-sm leading-relaxed mb-4">
+                <p className="card-text mb-4">
                   Practising Ayurveda for over a decade, blending traditional
                   protocols with a modern, personalised approach to wellness.
                 </p>
@@ -294,7 +294,7 @@ export default function BlogPostPage({ post, related }: Props) {
                     <span className="text-text-light text-xs flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" /> {r.readTime}
                     </span>
-                    <h3 className="font-serif text-base font-semibold text-text-dark mt-2 mb-2 leading-snug group-hover:text-forest transition-colors">
+                    <h3 className="card-title mt-2 mb-2 group-hover:text-forest transition-colors">
                       {r.title}
                     </h3>
                     <span className="text-forest text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all w-fit">
