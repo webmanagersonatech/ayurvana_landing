@@ -1,10 +1,18 @@
 "use client";
 
-import { MotionConfig, motion } from "framer-motion";
+import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 const GOLD = "#D9B584";
+
+/* Idle loops start once the entrance (0.5 + 9*0.1 + spring/tilt settle) is done */
+const IDLE_START = 2.6;
+/* Gap between one pillar's pulse and the next, so a wave travels round the wheel */
+const WAVE_STEP = 0.3;
+const PULSE_DURATION = 1.8;
+/* Total cycle: wave sweep + a calm rest before it restarts */
+const CYCLE = 10 * WAVE_STEP + 2.5;
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -57,6 +65,8 @@ const point = (i: number, r: number): [number, number] => {
 };
 
 export default function PillarsWheel() {
+  const reduce = useReducedMotion();
+
   return (
     <section id="ten-pillars" className="bg-[#27352F] py-16 lg:py-24 text-[#F3E9D8] [font-family:Karla,sans-serif]">
       <motion.div
@@ -95,14 +105,27 @@ export default function PillarsWheel() {
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
         <motion.div variants={tiltIn} style={{ transformPerspective: 1000 }}>
         <svg viewBox="55 270 530 480" className="mt-10 w-full h-auto" role="group" aria-label="The ten pillars of care">
-          <circle cx="320" cy="507" r="152" fill="none" stroke={GOLD} strokeOpacity="0.35" strokeDasharray="1.5 6" />
+          {/* Orbit: dots slowly drift around the wheel */}
+          <motion.circle
+            cx="320" cy="507" r="152" fill="none" stroke={GOLD} strokeOpacity="0.35" strokeDasharray="1.5 6"
+            animate={reduce ? undefined : { strokeDashoffset: [0, -150] }}
+            transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+          />
+
           {pillars.map((p, i) => {
             const [x, y] = point(i, 124);
             const [sx, sy] = point(i, 50);
             return <motion.line custom={i} variants={drawSpoke} key={p.id} x1={sx} y1={sy} x2={x} y2={y} stroke="#F3E9D8" strokeOpacity="0.18" />;
           })}
           <circle cx="320" cy="507" r="50" fill="#27352F" stroke="#F3E9D8" strokeOpacity="0.22" />
-          <image href="/images/pillars-lotus.png" x="280" y="484" width="81" height="47" />
+
+          {/* Lotus: slow breathing glow */}
+          <motion.image
+            href="/images/pillars-lotus.png" x="280" y="484" width="81" height="47"
+            style={{ transformBox: "fill-box", transformOrigin: "center" }}
+            animate={reduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
+            transition={{ delay: IDLE_START, duration: 3.5, ease: "easeInOut", repeat: Infinity }}
+          />
 
           {pillars.map((p, i) => {
             const [x, y] = point(i, 152);
@@ -110,6 +133,22 @@ export default function PillarsWheel() {
             return (
               <Link key={p.id} href={`/wellness#pillar-${p.id}`} aria-label={p.lines.join(" ")} className="group cursor-pointer">
                 <motion.g custom={[i, (320 - x) * 0.7, (507 - y) * 0.7]} variants={popOut}>
+                {/* Pulse ring: ripples out in sequence so a wave travels round the wheel */}
+                {!reduce && (
+                  <motion.circle
+                    cx={x} cy={y} fill="none" stroke={GOLD} strokeWidth="1.2"
+                    pointerEvents="none"
+                    initial={{ r: 28, opacity: 0 }}
+                    animate={{ r: [28, 44], opacity: [0.75, 0] }}
+                    transition={{
+                      delay: IDLE_START + i * WAVE_STEP,
+                      duration: PULSE_DURATION,
+                      ease: "easeOut",
+                      repeat: Infinity,
+                      repeatDelay: CYCLE - PULSE_DURATION,
+                    }}
+                  />
+                )}
                 <circle
                   cx={x} cy={y} r="28" stroke={GOLD}
                   className="fill-[#27352F] transition-colors group-hover:fill-[#3A4A40] group-focus-visible:fill-[#3A4A40]"
