@@ -123,7 +123,7 @@ export default function Hero() {
             <p
               className={`m-0 text-[15px] font-semibold uppercase leading-relaxed tracking-[0.24em] text-[#ead6b8] delay-[450ms] max-[701px]:text-[11px] ${rise}`}
             >
-              A Sona Health & Wellness Initiative
+              A Sona Hospitality & Wellness Initiative
               <span className="block mt-1 text-[13px] tracking-[0.20em] text-[#ead6b8] max-[701px]:text-[10px]">
                 Salem, Tamil Nadu
               </span>
