@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
 const stats: { value?: number; text?: string; label: string; suffix?: string; decimal?: boolean }[] = [
-  { value: 18, label: "Rooms, 8 with balconies" },
+  { value: 18, label: "Rooms" },
   { value: 10000, label: "Sq ft Sattvic dining hall" },
   { value: 1.5, label: "Jogging track and pond", suffix: " km", decimal: true },
   { text: "Weekly", label: "Live talks at the amphitheatre" },

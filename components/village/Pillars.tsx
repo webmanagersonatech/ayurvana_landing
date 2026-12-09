@@ -19,10 +19,10 @@ export default function Pillars() {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           dark
-          eyebrow="The ten pillars of care"
+          eyebrow=""
           lead=""
         >
-          Ten pillars. Every programme at Ayurvana is built on one of them, and most on several.
+         The ten pillars of care
         </SectionHead>
         <div className="grid md:grid-cols-2 gap-5">
           {pillars.map(([title, tagline, body, catalogue, id], i) => (

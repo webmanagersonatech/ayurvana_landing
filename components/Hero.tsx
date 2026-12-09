@@ -47,11 +47,10 @@ export default function Hero() {
   }, []);
 
   // shared "rise in" effect; each element adds its own delay
-  const rise = `transition-all duration-1000 ease-[cubic-bezier(.22,.68,0,1)] motion-reduce:transition-none ${
-    ready
-      ? "translate-y-0 opacity-100 blur-[0px]"
-      : "translate-y-[35px] opacity-0 blur-[7px] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-[0px]"
-  }`;
+  const rise = `transition-all duration-1000 ease-[cubic-bezier(.22,.68,0,1)] motion-reduce:transition-none ${ready
+    ? "translate-y-0 opacity-100 blur-[0px]"
+    : "translate-y-[35px] opacity-0 blur-[7px] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-[0px]"
+    }`;
 
   // Call this from a "Book now" button to open the booking modal
   const handleBookNow = () => {
@@ -122,9 +121,12 @@ export default function Hero() {
 
           <div className="relative flex w-[calc(100%-38px)] max-w-[780px] flex-col items-center pb-16 pt-[82px]">
             <p
-              className={`m-0 text-[13px] font-semibold uppercase leading-normal tracking-[0.24em] text-[#ead6b8] delay-[450ms] max-[701px]:text-[10px] ${rise}`}
+              className={`m-0 text-[15px] font-semibold uppercase leading-relaxed tracking-[0.24em] text-[#ead6b8] delay-[450ms] max-[701px]:text-[11px] ${rise}`}
             >
-              A Sona Health and Wellness Initiative <span className="px-[7px] text-[#d0ad79]">·</span> Salem, Tamil Nadu
+              A Sona Health & Wellness Initiative
+              <span className="block mt-1 text-[13px] tracking-[0.20em] text-[#ead6b8] max-[701px]:text-[10px]">
+                Salem, Tamil Nadu
+              </span>
             </p>
 
             <h1
@@ -158,8 +160,8 @@ export default function Hero() {
               </Link>
               <Link
                 href={links.stay}
-               className="inline-flex items-center gap-3 border border-[#b89a65]  px-6 py-4 text-[8px] tracking-[0.13em] text-[#fff8ef] transition-all duration-300 hover:-translate-y-[3px] "
-              
+                className="inline-flex items-center gap-3 border border-[#b89a65]  px-6 py-4 text-[8px] tracking-[0.13em] text-[#fff8ef] transition-all duration-300 hover:-translate-y-[3px] "
+
               >
                 Discover your stay <span>↗</span>
               </Link>
@@ -174,7 +176,7 @@ export default function Hero() {
               </span>
               <span className="text-[9px] normal-case tracking-[0.1em] text-[#fff8ef]">
                 Ayurveda <i className="px-[5px] not-italic text-[#d0ad79]">·</i> Naturopathy{" "}
-                <i className="px-[5px] not-italic text-[#d0ad79]">·</i> Living craft
+                <i className="px-[5px] not-italic text-[#d0ad79]">·</i> Mindset Engineering
               </span>
             </div>
 
@@ -194,9 +196,13 @@ export default function Hero() {
               <span className="text-[7px] tracking-[0.24em] text-[rgba(240,223,200,.62)]">
                 Find us
               </span>
-              <span className="text-[9px] normal-case tracking-[0.1em] text-[#fff8ef]">
-                Salem, Tamil Nadu <i className="px-[5px] not-italic text-[#d0ad79]">↗</i>
-              </span>
+              <Link
+                href="/contact"
+                className="text-[9px] normal-case tracking-[0.1em] text-[#fff8ef] transition-colors hover:text-[#d0ad79]"
+              >
+                Get in touch
+                <i className="px-[5px] not-italic text-[#d0ad79]">↗</i>
+              </Link>
             </div>
           </div>
         </div>
