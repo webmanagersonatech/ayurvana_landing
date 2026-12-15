@@ -6,12 +6,9 @@ import type { ReactNode } from "react";
 
 const GOLD = "#D9B584";
 
-/* Idle loops start once the entrance (0.5 + 9*0.1 + spring/tilt settle) is done */
 const IDLE_START = 2.6;
-/* Gap between one pillar's pulse and the next, so a wave travels round the wheel */
 const WAVE_STEP = 0.3;
-const PULSE_DURATION = 1.8;
-/* Total cycle: wave sweep + a calm rest before it restarts */
+const GLOW_DURATION = 1.8;
 const CYCLE = 10 * WAVE_STEP + 2.5;
 
 const fadeInUp = {
@@ -19,7 +16,6 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
-/* wheel tips up from a 3D tilt */
 const tiltIn = {
   hidden: { opacity: 0, rotateX: 35, scale: 0.9, y: 40 },
   visible: { opacity: 1, rotateX: 0, scale: 1, y: 0, transition: { duration: 1.1, ease: "easeOut" as const } },
@@ -30,7 +26,6 @@ const drawSpoke = {
   visible: (i: number) => ({ pathLength: 1, opacity: 1, transition: { delay: 0.3 + i * 0.1, duration: 0.6 } }),
 };
 
-/* each pillar flies out from the lotus, one after another */
 const popOut = {
   hidden: ([, dx, dy]: number[]) => ({ opacity: 0, scale: 0.3, x: dx, y: dy }),
   visible: ([i]: number[]) => ({
@@ -39,7 +34,11 @@ const popOut = {
   }),
 };
 
-/* id matches the card anchors on /wellness (components/village/Pillars.tsx) */
+const fadeLabel = {
+  hidden: { opacity: 0 },
+  visible: (i: number) => ({ opacity: 1, transition: { delay: 0.9 + i * 0.1, duration: 0.6 } }),
+};
+
 const pillars: { id: string; lines: string[]; icon: ReactNode }[] = [
   { id: "pain", lines: ["Pain", "Management"], icon: <><path d="M-9 10 L0 0 M-8 -8 L-1 -1" /><circle r="2.5" /><path d="M5 -5 L8 -8 M6 1 L10 1" /></> },
   { id: "gut", lines: ["Gut", "Health"], icon: <path d="M-9 -10 H5 a4 4 0 0 1 0 8 H-5 a4 4 0 0 0 0 8 H9 M-9 12 H9" /> },
@@ -53,16 +52,144 @@ const pillars: { id: string; lines: string[]; icon: ReactNode }[] = [
   { id: "sports", lines: ["Sports", "Medicine"], icon: <><circle cx="4" cy="-10" r="2.5" /><path d="M-6 -2 L-1 -5 L3 -4 L5 1 L10 2 M2 -4 L-1 3 L4 6 L3 12 M-1 3 L-5 8 L-11 9" /></> },
 ];
 
-/* Centre of each label's first line (the number), in drawing coordinates */
-const labelAt: [number, number][] = [
-  [320, 287], [446, 328], [524, 436], [524, 569], [446, 675],
-  [320, 716], [193, 675], [115, 569], [101, 436], [193, 328],
-];
-
+/* 5 pillars on the right, 5 on the left, none at the very top */
 const point = (i: number, r: number): [number, number] => {
-  const a = (i * 36 - 90) * (Math.PI / 180);
+  const a = (i * 36 - 72) * (Math.PI / 180);
   return [+(320 + r * Math.cos(a)).toFixed(2), +(507 + r * Math.sin(a)).toFixed(2)];
 };
+
+/* where the dashed connector ends and the label starts (centre is x = 320) */
+const LABEL_RIGHT_X = 560;
+const LABEL_LEFT_X = 80;
+
+function Wheel({ wide, reduce }: { wide: boolean; reduce: boolean | null }) {
+  return (
+    <svg
+      viewBox={wide ? "-150 315 940 385" : "130 320 380 370"}
+      className="w-full h-auto"
+      role="group"
+      aria-label="The ten pillars of care"
+    >
+      {/* Soft side glows so the left and right space has some design */}
+      {wide && (
+        <>
+          <defs>
+            <linearGradient id="sideFadeR" x1="0" x2="1">
+              <stop offset="0" stopColor={GOLD} stopOpacity="0.07" />
+              <stop offset="1" stopColor={GOLD} stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="sideFadeL" x1="1" x2="0">
+              <stop offset="0" stopColor={GOLD} stopOpacity="0.07" />
+              <stop offset="1" stopColor={GOLD} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <rect x="520" y="330" width="270" height="355" rx="24" fill="url(#sideFadeR)" />
+          <rect x="-150" y="330" width="270" height="355" rx="24" fill="url(#sideFadeL)" />
+        </>
+      )}
+
+      {/* Orbit */}
+      <motion.circle
+        cx="320" cy="507" r="152" fill="none" stroke={GOLD} strokeOpacity="0.35" strokeDasharray="1.5 6"
+        animate={reduce ? undefined : { strokeDashoffset: [0, -150] }}
+        transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+      />
+
+      {pillars.map((p, i) => {
+        const [x, y] = point(i, 124);
+        const [sx, sy] = point(i, 50);
+        return <motion.line custom={i} variants={drawSpoke} key={p.id} x1={sx} y1={sy} x2={x} y2={y} stroke="#F3E9D8" strokeOpacity="0.18" />;
+      })}
+      <circle cx="320" cy="507" r="50" fill="#27352F" stroke="#F3E9D8" strokeOpacity="0.22" />
+
+      {/* Lotus */}
+      <motion.image
+        href="/images/pillars-lotus.png" x="280" y="484" width="81" height="47"
+        style={{ transformBox: "fill-box", transformOrigin: "center" }}
+        animate={reduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
+        transition={{ delay: IDLE_START, duration: 3.5, ease: "easeInOut", repeat: Infinity }}
+      />
+
+      {pillars.map((p, i) => {
+        const [x, y] = point(i, 152);
+        const right = i < 5;
+        const dir = right ? 1 : -1;
+        const startX = x + dir * 38;
+        const endX = right ? LABEL_RIGHT_X : LABEL_LEFT_X;
+        const textX = endX + dir * 18;
+        const wave = {
+          delay: IDLE_START + i * WAVE_STEP,
+          duration: GLOW_DURATION,
+          ease: "easeInOut" as const,
+          repeat: Infinity,
+          repeatDelay: CYCLE - GLOW_DURATION,
+        };
+
+        return (
+          <Link key={p.id} href={`/wellness#pillar-${p.id}`} aria-label={p.lines.join(" ")} className="group cursor-pointer">
+            {wide && (
+              <motion.g custom={i} variants={fadeLabel}>
+                {/* Dashed connector ------ */}
+                <motion.line
+                  x1={startX} y1={y} x2={endX} y2={y}
+                  stroke={GOLD} strokeOpacity="0.6" strokeWidth="1.4" strokeDasharray="5 7" strokeLinecap="round"
+                  animate={reduce ? undefined : { strokeDashoffset: [0, right ? -24 : 24] }}
+                  transition={{ duration: 1.6, ease: "linear", repeat: Infinity }}
+                />
+                {/* End dot with a halo */}
+                <circle cx={endX} cy={y} r="8" fill="none" stroke={GOLD} strokeOpacity="0.35" />
+                <motion.circle
+                  cx={endX} cy={y} r="4" fill={GOLD}
+                  initial={{ opacity: 0.5 }}
+                  animate={reduce ? undefined : { opacity: [0.5, 1, 0.5], scale: [1, 1.6, 1] }}
+                  style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                  transition={wave}
+                />
+                {/* Label */}
+                <g textAnchor={right ? "start" : "end"}>
+                  <text x={textX} y={y - 10} fontSize="17" fill={GOLD} fontFamily="'Cormorant Garamond', Georgia, serif">
+                    {String(i + 1).padStart(2, "0")}
+                  </text>
+                  {p.lines.map((line, n) => (
+                    <text
+                      key={line}
+                      x={textX} y={y + 9 + n * 18}
+                      fontSize="14" fontWeight="600" letterSpacing="2" fill="#F3E9D8"
+                      className="transition-colors group-hover:fill-[#D9B584]"
+                    >
+                      {line.toUpperCase()}
+                    </text>
+                  ))}
+                </g>
+              </motion.g>
+            )}
+
+            <motion.g custom={[i, (320 - x) * 0.7, (507 - y) * 0.7]} variants={popOut}>
+              {/* Spinning dashed ring that glows in sequence */}
+              <motion.circle
+                cx={x} cy={y} r="36" fill="none" stroke={GOLD} strokeWidth="1.3"
+                strokeDasharray="2 6" strokeLinecap="round" pointerEvents="none"
+                initial={{ opacity: 0.35 }}
+                animate={reduce ? undefined : { strokeDashoffset: [0, -64], opacity: [0.35, 1, 0.35] }}
+                transition={{
+                  strokeDashoffset: { duration: 8, ease: "linear", repeat: Infinity },
+                  opacity: wave,
+                }}
+              />
+              <circle
+                cx={x} cy={y} r="28" stroke={GOLD}
+                className="fill-[#27352F] transition-colors group-hover:fill-[#3A4A40] group-focus-visible:fill-[#3A4A40]"
+              />
+              <g transform={`translate(${x} ${y})`} fill="none" stroke={GOLD} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+                {p.icon}
+              </g>
+            </motion.g>
+          </Link>
+        );
+      })}
+    </svg>
+  );
+}
 
 export default function PillarsWheel() {
   const reduce = useReducedMotion();
@@ -76,12 +203,10 @@ export default function PillarsWheel() {
         viewport={{ once: true, amount: 0.3 }}
         variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
       >
-        {/* Eyebrow */}
         <motion.div className="mb-4" variants={fadeInUp}>
           <span className="section-label !text-[#D9B584]">The ten pillars of care</span>
         </motion.div>
 
-        {/* Heading */}
         <motion.h2 className="section-title mb-8 !text-[#F3E9D8]" variants={fadeInUp}>
           Every programme at Ayurvana
           <br className="hidden md:block" />{" "}
@@ -89,7 +214,6 @@ export default function PillarsWheel() {
           <span className="title-accent !text-[#D9B584]">and most on several.</span>
         </motion.h2>
 
-        {/* Paragraph */}
         <motion.p
           className="card-text mx-auto max-w-3xl text-base leading-relaxed !text-[#E6D3B5]"
           variants={fadeInUp}
@@ -101,100 +225,39 @@ export default function PillarsWheel() {
       </motion.div>
 
       <MotionConfig reducedMotion="user">
-      <div className="max-w-4xl mx-auto px-6">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
-        <motion.div variants={tiltIn} style={{ transformPerspective: 1000 }}>
-        <svg viewBox="55 270 530 480" className="mt-10 w-full h-auto" role="group" aria-label="The ten pillars of care">
-          {/* Orbit: dots slowly drift around the wheel */}
-          <motion.circle
-            cx="320" cy="507" r="152" fill="none" stroke={GOLD} strokeOpacity="0.35" strokeDasharray="1.5 6"
-            animate={reduce ? undefined : { strokeDashoffset: [0, -150] }}
-            transition={{ duration: 40, ease: "linear", repeat: Infinity }}
-          />
+        {/* much wider container: uses the full left and right space */}
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-8">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
+            <motion.div variants={tiltIn} style={{ transformPerspective: 1000 }} className="mt-10">
+              <div className="hidden sm:block">
+                <Wheel wide reduce={reduce} />
+              </div>
+              <div className="sm:hidden">
+                <Wheel wide={false} reduce={reduce} />
+              </div>
+            </motion.div>
 
-          {pillars.map((p, i) => {
-            const [x, y] = point(i, 124);
-            const [sx, sy] = point(i, 50);
-            return <motion.line custom={i} variants={drawSpoke} key={p.id} x1={sx} y1={sy} x2={x} y2={y} stroke="#F3E9D8" strokeOpacity="0.18" />;
-          })}
-          <circle cx="320" cy="507" r="50" fill="#27352F" stroke="#F3E9D8" strokeOpacity="0.22" />
+            <ol className="sm:hidden mt-6 grid grid-cols-2 gap-x-4">
+              {pillars.map((p, i) => (
+                <li key={p.id}>
+                  <Link href={`/wellness#pillar-${p.id}`} className="flex gap-2 py-2.5 text-[11px] uppercase tracking-[0.12em]">
+                    <span className="text-[#D9B584]">{String(i + 1).padStart(2, "0")}</span>
+                    {p.lines.join(" ")}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </motion.div>
 
-          {/* Lotus: slow breathing glow */}
-          <motion.image
-            href="/images/pillars-lotus.png" x="280" y="484" width="81" height="47"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            animate={reduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
-            transition={{ delay: IDLE_START, duration: 3.5, ease: "easeInOut", repeat: Infinity }}
-          />
-
-          {pillars.map((p, i) => {
-            const [x, y] = point(i, 152);
-            const [lx, ly] = labelAt[i];
-            return (
-              <Link key={p.id} href={`/wellness#pillar-${p.id}`} aria-label={p.lines.join(" ")} className="group cursor-pointer">
-                <motion.g custom={[i, (320 - x) * 0.7, (507 - y) * 0.7]} variants={popOut}>
-                {/* Pulse ring: ripples out in sequence so a wave travels round the wheel */}
-                {!reduce && (
-                  <motion.circle
-                    cx={x} cy={y} fill="none" stroke={GOLD} strokeWidth="1.2"
-                    pointerEvents="none"
-                    initial={{ r: 28, opacity: 0 }}
-                    animate={{ r: [28, 44], opacity: [0.75, 0] }}
-                    transition={{
-                      delay: IDLE_START + i * WAVE_STEP,
-                      duration: PULSE_DURATION,
-                      ease: "easeOut",
-                      repeat: Infinity,
-                      repeatDelay: CYCLE - PULSE_DURATION,
-                    }}
-                  />
-                )}
-                <circle
-                  cx={x} cy={y} r="28" stroke={GOLD}
-                  className="fill-[#27352F] transition-colors group-hover:fill-[#3A4A40] group-focus-visible:fill-[#3A4A40]"
-                />
-                <g transform={`translate(${x} ${y})`} fill="none" stroke={GOLD} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
-                  {p.icon}
-                </g>
-                {/* labels are too small to read on phones; the list below replaces them */}
-                <g className="hidden sm:block" textAnchor="middle">
-                  <text x={lx} y={ly} fontSize="9" fill={GOLD} fontFamily="'Cormorant Garamond', Georgia, serif">
-                    {String(i + 1).padStart(2, "0")}
-                  </text>
-                  {p.lines.map((line, n) => (
-                    <text key={line} x={lx} y={ly + 12 + n * 11} fontSize="8" fontWeight="600" letterSpacing="1.2" fill="#F3E9D8">
-                      {line.toUpperCase()}
-                    </text>
-                  ))}
-                </g>
-                </motion.g>
-              </Link>
-            );
-          })}
-        </svg>
-        </motion.div>
-
-        <ol className="sm:hidden mt-6 grid grid-cols-2 gap-x-4">
-          {pillars.map((p, i) => (
-            <li key={p.id}>
-              <Link href={`/wellness#pillar-${p.id}`} className="flex gap-2 py-2.5 text-[11px] uppercase tracking-[0.12em]">
-                <span className="text-[#D9B584]">{String(i + 1).padStart(2, "0")}</span>
-                {p.lines.join(" ")}
-              </Link>
-            </li>
-          ))}
-        </ol>
-        </motion.div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/wellness#pillars"
-            className="inline-block rounded-full border border-[#D9B584] px-7 py-3 text-xs uppercase tracking-[0.2em] text-[#D9B584] transition-colors hover:bg-[#D9B584] hover:text-[#27352F]"
-          >
-            Explore ↗
-          </Link>
+          <div className="mt-10 text-center">
+            <Link
+              href="/wellness#pillars"
+              className="inline-block rounded-full border border-[#D9B584] px-7 py-3 text-xs uppercase tracking-[0.2em] text-[#D9B584] transition-colors hover:bg-[#D9B584] hover:text-[#27352F]"
+            >
+              Explore ↗
+            </Link>
+          </div>
         </div>
-      </div>
       </MotionConfig>
     </section>
   );
