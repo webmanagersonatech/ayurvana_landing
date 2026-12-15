@@ -11,7 +11,7 @@ const partners = [
 
 export default function PartnersBand() {
   return (
-    <section className="py-14 bg-cream-dark border-y border-line">
+    <section className="py-10 bg-cream-dark border-y border-line">
       <div className="max-w-7xl mx-auto px-6">
         <p className="section-label w-full text-center mb-10">
           Trusted Partners &amp; Certifications

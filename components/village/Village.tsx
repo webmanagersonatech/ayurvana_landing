@@ -13,7 +13,7 @@ const spaces = [
 
 export default function Village() {
   return (
-    <section id="village" className="pb-20 lg:pb-28 bg-cream-light">
+    <section id="village" className="pb-8 lg:pb-10 bg-cream-light">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="The village"
@@ -30,7 +30,7 @@ export default function Village() {
           />
         </Reveal>
 
-        <div className="mt-16 max-w-2xl">
+        <div className="mt-10 max-w-2xl">
           <h3 className="font-serif text-3xl lg:text-4xl leading-tight">
             Eight places. One connected rhythm.
           </h3>

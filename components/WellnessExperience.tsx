@@ -33,7 +33,7 @@ export default function WellnessExperience() {
   return (
     <section
       id="services"
-      className="py-16 lg:py-20 relative overflow-hidden on-dark"
+      className="py-10 lg:py-20 relative overflow-hidden on-dark"
     >
       <div className="relative max-w-7xl mx-auto px-6">
         {/* Pillars: open columns, no cards */}
@@ -69,7 +69,7 @@ export default function WellnessExperience() {
 
         {/* Quote */}
         <motion.div
-          className="mt-14 flex flex-col items-center text-center"
+          className="mt-10 flex flex-col items-center text-center"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

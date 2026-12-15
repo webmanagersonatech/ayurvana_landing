@@ -16,7 +16,7 @@ const terms = [
 
 export default function Children() {
   return (
-    <section id="children" className="py-20 lg:py-28 bg-cream">
+    <section id="children" className="py-8 lg:py-10 bg-cream">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Children at Ayurvana"

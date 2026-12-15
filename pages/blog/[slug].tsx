@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -77,46 +78,21 @@ export default function BlogPostPage({ post, related }: Props) {
       </div>
 
       {/* Hero */}
-      <section className="on-dark relative bg-forest-dark pt-32 pb-14 overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-6">
-          <nav className="flex items-center gap-2 text-sm text-cream/50 mb-8 flex-wrap">
-            <Home className="w-3.5 h-3.5" />
-            <Link href="/" className="hover:text-cream transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/blog" className="hover:text-cream transition-colors">Blog</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-cream/80 truncate max-w-[220px]">{post.title}</span>
-          </nav>
+      <PageHero eyebrow={post.category} title={post.title} />
 
-          <motion.div initial="hidden" animate="visible" variants={fadeInUp} transition={{ duration: 0.5 }}>
-            <div className="flex items-center gap-3 mb-5">
-              <span className="section-label">
-                {post.category}
-              </span>
-              <span className="w-8 h-px bg-gold/40" />
-            </div>
-
-            <h1 className="heading-1">
-              {post.title}
-            </h1>
-
-            <div className="flex items-center gap-5 mt-8 pt-6 border-t border-white/10 text-cream/60 text-sm">
-              <span className="flex items-center gap-2.5">
-                <img src={post.author.avatar} alt={post.author.name} className="w-9 h-9 rounded-full object-cover" />
-                <span>
-                  <span className="text-white block leading-none text-sm">{post.author.name}</span>
-                  <span className="text-xs text-cream/45 mt-1 block">{post.author.role}</span>
-                </span>
-              </span>
-              <span className="w-px h-8 bg-white/10" />
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" /> {post.date}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" /> {post.readTime}
-              </span>
-            </div>
-          </motion.div>
+      {/* Post meta */}
+      <section className="bg-cream-light border-b border-forest/10 pb-12 pt-5">
+        <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center gap-5 text-text-muted text-sm">
+          <span className="flex items-center gap-2.5">
+            <img src={post.author.avatar} alt={post.author.name} className="w-9 h-9 rounded-full object-cover" />
+            <span>
+              <span className="text-text-dark block leading-none text-sm">{post.author.name}</span>
+              <span className="text-xs text-text-light mt-1 block">{post.author.role}</span>
+            </span>
+          </span>
+          <span className="w-px h-8 bg-forest/15" />
+          <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /> {post.date}</span>
+          <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> {post.readTime}</span>
         </div>
       </section>
 
@@ -136,7 +112,7 @@ export default function BlogPostPage({ post, related }: Props) {
       </section>
 
       {/* Content */}
-      <section className="py-16 bg-cream">
+      <section className="py-10 bg-cream">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[48px_minmax(0,1fr)_240px] gap-x-10">
 
           {/* Share rail — sticky, desktop only */}
@@ -268,7 +244,7 @@ export default function BlogPostPage({ post, related }: Props) {
 
       {/* Related posts */}
       {related.length > 0 && (
-        <section className="py-20 bg-cream-dark">
+        <section className="py-12 bg-cream-dark">
           <div className="max-w-7xl mx-auto px-6">
             <div className="mb-12">
               <span className="section-label">Keep Reading</span>

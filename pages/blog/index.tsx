@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import Head from "next/head";
@@ -45,28 +46,10 @@ export default function BlogIndex() {
       </Head>
 
       {/* Hero */}
-      <section className="on-dark relative bg-forest-dark pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <svg width="100%" height="100%" viewBox="0 0 800 400" fill="none" preserveAspectRatio="xMidYMid slice">
-            <path d="M800 0C800 0 700 40 660 100C620 160 600 240 560 300C520 360 440 400 400 400C400 400 500 360 540 300C580 240 600 160 640 100C680 40 800 0 800 0Z" fill="#b89a65" />
-          </svg>
-        </div>
-        <div className="relative max-w-7xl mx-auto px-6">
-          <nav className="flex items-center gap-2 text-sm text-cream/60 mb-6">
-            <Home className="w-4 h-4" />
-            <span>Home</span>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-cream">Blog</span>
-          </nav>
-          <motion.div initial="hidden" animate="visible" variants={fadeInUp} transition={{ duration: 0.5 }}>
-            <span className="section-label">The AyurVana Journal</span>
-            <h1 className="heading-1 mt-3 max-w-2xl">
-              Stories &amp; wisdom for a balanced life
-            </h1>
-            
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="The AyurVana Journal"
+        title="Stories & wisdom for a balanced life"
+      />
 
       {/* Filters */}
       <section className="bg-cream border-b border-forest/10 sticky top-0 z-20 backdrop-blur-sm bg-cream/95">
@@ -99,7 +82,7 @@ export default function BlogIndex() {
         </div>
       </section>
 
-      <section className="py-16 bg-cream">
+      <section className="py-10 bg-cream">
         <div className="max-w-7xl mx-auto px-6">
           {filteredPosts.length === 0 ? (
             <div className="text-center py-24">
@@ -115,7 +98,7 @@ export default function BlogIndex() {
                   viewport={{ once: true }}
                   variants={fadeInUp}
                   transition={{ duration: 0.6 }}
-                  className="mb-16"
+                  className="mb-10"
                 >
                   <Link
                     href={`/blog/${featured.slug}`}

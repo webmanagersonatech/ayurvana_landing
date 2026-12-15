@@ -68,7 +68,7 @@ export default function PillarsWheel() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="ten-pillars" className="bg-[#27352F] py-16 lg:py-24 text-[#F3E9D8] [font-family:Karla,sans-serif]">
+    <section id="ten-pillars" className="bg-[#27352F] py-10 lg:py-14 text-[#F3E9D8] [font-family:Karla,sans-serif]">
       <motion.div
         className="relative z-10 max-w-7xl mx-auto px-6 text-center"
         initial="hidden"
@@ -83,7 +83,7 @@ export default function PillarsWheel() {
 
         {/* Heading */}
         <motion.h2 className="section-title mb-8 !text-[#F3E9D8]" variants={fadeInUp}>
-          Ten pillars. Every programme at Ayurvana
+          Every programme at Ayurvana
           <br className="hidden md:block" />{" "}
           is built on one of them,{" "}
           <span className="title-accent !text-[#D9B584]">and most on several.</span>

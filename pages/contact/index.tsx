@@ -1,4 +1,5 @@
 // ContactPage.jsx
+import PageHero from "../../components/PageHero";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -116,50 +117,11 @@ export default function ContactPage() {
   return (
     <div className="bg-[#fbf8f1] min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-forest-dark overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="relative h-[250px] md:h-[300px]"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-dark/80 via-forest/60 to-transparent" />
-          <div className="relative max-w-7xl pt-20 mx-auto px-6 h-full flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="max-w-2xl"
-            >
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="text-xs font-semibold tracking-widest text-[#b89a65] uppercase"
-              >
-                Get In Touch
-              </motion.span>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="font-serif text-4xl md:text-5xl text-white mt-4 leading-tight"
-              >
-                Contact <span className="italic text-[#b89a65]">Us</span>
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-                className="text-white/80 text-sm md:text-base mt-5 leading-relaxed max-w-md"
-              >
-                Have questions about our products? We'd love to hear from you.
-                Reach out to us and we'll get back to you soon.
-              </motion.p>
-            </motion.div>
-          </div>
-        </motion.div>
-      </section>
+      <PageHero
+        eyebrow="Get In Touch"
+        title={<>Contact <span className="italic text-gold-light">Us</span></>}
+        subtitle="Have questions about our products? We'd love to hear from you. Reach out to us and we'll get back to you soon."
+      />
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Breadcrumb */}

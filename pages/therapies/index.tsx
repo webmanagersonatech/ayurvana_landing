@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { useState, useMemo } from "react";
 import Head from "next/head";
 import Link from "next/link";
@@ -27,26 +28,11 @@ export default function TherapiesIndex() {
       </Head>
 
       {/* Hero */}
-      <section className="relative bg-forest-dark pt-32 pb-16 overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-6">
-          <nav className="flex items-center gap-2 text-sm text-cream/50 mb-6">
-            <Home className="w-3.5 h-3.5" />
-            <Link href="/" className="hover:text-cream transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-cream/80">Therapies</span>
-          </nav>
-          <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
-            Our Therapies
-          </span>
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-3 max-w-2xl">
-            Every Therapy, Explained — Find the Right Treatment for You
-          </h1>
-          <p className="text-cream/60 mt-5 max-w-xl leading-relaxed">
-            From classical Ayurvedic massages to advanced regenerative care, browse
-            our full range of therapies below.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Our Therapies"
+        title="Every Therapy, Explained"
+        subtitle="From classical Ayurvedic massages to advanced regenerative care, browse our full range of therapies below."
+      />
 
       {/* Filters */}
       <section className="bg-cream sticky top-0 z-30 border-b border-forest/10 shadow-sm">
@@ -68,7 +54,7 @@ export default function TherapiesIndex() {
       </section>
 
       {/* Grid */}
-      <section className="py-16 bg-cream">
+      <section className="py-10 bg-cream">
         <div className="max-w-7xl mx-auto px-6">
           <p className="text-text-muted text-sm mb-8">
             Showing {filtered.length} {filtered.length === 1 ? "therapy" : "therapies"}

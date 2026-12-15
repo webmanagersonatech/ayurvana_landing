@@ -43,7 +43,7 @@ function Counter({ value, suffix, decimal }: { value: number; suffix: string; de
 
 export default function StatBand() {
   return (
-    <section className="bg-cream-dark border-y border-line py-12">
+    <section className="bg-cream-dark border-y border-line py-8">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
         {stats.map((s) => (
           <div key={s.label}>

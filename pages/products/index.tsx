@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { motion } from "framer-motion";
 import {
   ShoppingBag,
@@ -420,57 +421,11 @@ export default function ProductsPage() {
   return (
     <div className="bg-[#fbf8f1] min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-forest-dark overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="relative h-[300px] md:h-[350px]"
-        >
-          <img loading="lazy" decoding="async"
-            src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&q=80"
-            alt="Ayurvedic products and herbs"
-            className="absolute inset-0 w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-dark/80 via-forest/60 to-transparent" />
-
-          <div className="relative max-w-7xl pt-20 mx-auto px-6 h-full flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="max-w-2xl"
-            >
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="text-xs font-semibold tracking-widest text-[#b89a65] uppercase"
-              >
-                Our Products
-              </motion.span>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="font-serif text-4xl md:text-5xl text-white mt-4 leading-tight"
-              >
-                Ayurvedic{" "}
-                <span className="italic text-[#b89a65]">Wellness</span> Products
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-                className="text-white/80 text-sm md:text-base mt-5 leading-relaxed max-w-md"
-              >
-                Discover our curated collection of authentic Ayurvedic products,
-                crafted with ancient wisdom and modern quality standards.
-              </motion.p>
-            </motion.div>
-          </div>
-        </motion.div>
-      </section>
+      <PageHero
+        eyebrow="Our Products"
+        title={<>Ayurvedic <span className="italic text-gold-light">Wellness</span> Products</>}
+        subtitle="Discover our curated collection of authentic Ayurvedic products, crafted with ancient wisdom and modern quality standards."
+      />
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Breadcrumb */}

@@ -57,10 +57,10 @@ const summary: [string, string][] = [
 
 export default function Prana() {
   return (
-    <section id="prana" className="py-14 lg:py-20 bg-cream">
+    <section id="prana" className="py-8 lg:py-10 bg-cream">
       <div className="max-w-7xl mx-auto px-8 lg:px-12 space-y-12 lg:space-y-14">
         {/* Heading across the top */}
-        <div className="max-w-3xl">
+        <div >
           <SectionHead
             eyebrow="Pranayama · The regulated breath"
             lead="Heartbeat, digestion and blood pressure run without instruction. The breath alone can be taken over at will, and because it travels the same nerves as the rest, changing it changes them. That is pranayama: three thousand years of written instruction, prescribed at the Prana Shala by name and practised each morning before the sun is high."

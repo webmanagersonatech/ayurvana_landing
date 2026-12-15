@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -89,46 +90,17 @@ export default function TherapyPage({ therapy, related }: Props) {
       </Head>
 
       {/* Hero */}
-      <section className="relative bg-forest-dark pt-32 pb-14 overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-6">
-          <nav className="flex items-center gap-2 text-sm text-cream/50 mb-8 flex-wrap">
-            <Home className="w-3.5 h-3.5" />
-            <Link href="/" className="hover:text-cream transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/therapies" className="hover:text-cream transition-colors">Therapies</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-cream/80 truncate max-w-[220px]">{therapy.title}</span>
-          </nav>
+      <PageHero eyebrow={`${therapy.category} · ${therapy.tag}`} title={therapy.title} subtitle={therapy.excerpt} />
 
-          <div className="flex items-center gap-3 mb-5">
-            <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
-              {therapy.category}
-            </span>
-            <span className="w-8 h-px bg-gold/40" />
-            <span className="text-cream/60 text-xs">{therapy.tag}</span>
-          </div>
-
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-white leading-[1.15] tracking-tight max-w-3xl">
-            {therapy.title}
-          </h1>
-          <p className="text-cream/60 mt-5 max-w-xl leading-relaxed">{therapy.excerpt}</p>
-
-          <div className="flex items-center gap-5 mt-8 pt-6 border-t border-white/10 text-cream/60 text-sm flex-wrap">
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> {therapy.duration}
-            </span>
-            <span className="w-px h-8 bg-white/10 hidden sm:block" />
-            <span className="flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5" /> {therapy.price}
-            </span>
-            <button
-              type="button"
-              onClick={() => openBookingModal(therapy.title)}
-              className="btn-gold ml-auto"
-            >
-              Book This Therapy
-            </button>
-          </div>
+      {/* Therapy meta */}
+      <section className="bg-cream-light border-b border-forest/10 pb-12 pt-5">
+        <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center gap-5 text-text-muted text-sm">
+          <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> {therapy.duration}</span>
+          <span className="w-px h-8 bg-forest/15 hidden sm:block" />
+          <span className="flex items-center gap-1.5"><Tag className="w-3.5 h-3.5" /> {therapy.price}</span>
+          <button type="button" onClick={() => openBookingModal(therapy.title)} className="btn-gold ml-auto">
+            Book This Therapy
+          </button>
         </div>
       </section>
 
@@ -148,7 +120,7 @@ export default function TherapyPage({ therapy, related }: Props) {
       </section>
 
       {/* Content + Sidebar */}
-      <section className="py-16 bg-cream">
+      <section className="py-10 bg-cream">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[minmax(0,1fr)_320px] gap-x-10">
           <article className="w-full min-w-0 max-w-[780px]">
             {therapy.content.map((block, i) => (
@@ -267,7 +239,7 @@ export default function TherapyPage({ therapy, related }: Props) {
 
       {/* Related therapies */}
       {related.length > 0 && (
-        <section className="py-20 bg-cream-dark">
+        <section className="py-12 bg-cream-dark">
           <div className="max-w-7xl mx-auto px-6">
             <div className="mb-12">
               <span className="section-label">Explore More</span>

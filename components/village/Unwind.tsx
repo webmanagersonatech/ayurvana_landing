@@ -11,7 +11,7 @@ const items = [
 
 export default function Unwind() {
   return (
-    <section id="experiences" className="py-20 lg:py-28 bg-cream-dark">
+    <section id="experiences" className="py-8 lg:py-10 bg-cream-dark">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Sona Gramam · Village living"

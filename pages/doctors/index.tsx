@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { motion } from "framer-motion";
 import {
   Users,
@@ -467,90 +468,11 @@ export default function DoctorsPage() {
       <Toaster position="top-right" />
 
       {/* Hero Section - Medical Theme */}
-      <section className="relative bg-gradient-to-r from-[#873f2b] to-[#743927] overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="relative h-[350px] md:h-[400px]"
-        >
-          <img loading="lazy" decoding="async"
-            src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=1200&q=80"
-            alt="Medical professionals and healthcare"
-            className="absolute inset-0 w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-dark/80 via-forest/60 to-transparent" />
-
-          {/* Decorative elements */}
-          <div className="absolute top-20 right-20 opacity-5">
-            <Stethoscope className="w-96 h-96 text-white" />
-          </div>
-       
-
-          <div className="relative pt-28 max-w-7xl mx-auto px-4 sm:px-6 h-full flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="max-w-2xl lg:max-w-3xl"
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3"
-              >
-                <Stethoscope className="w-4 h-4 sm:w-5 sm:h-5 text-[#b89a65]" />
-                <span className="text-[10px] sm:text-xs font-semibold tracking-[0.15em] text-[#b89a65] uppercase">
-                  Expert Doctors
-                </span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white leading-tight"
-              >
-                Meet Your{" "}
-                <span className="text-[#b89a65]">Ayurvedic</span> Doctors
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5, duration: 0.5 }}
-                className="text-white/70 text-xs sm:text-sm md:text-base mt-2 sm:mt-3 leading-relaxed max-w-lg"
-              >
-                Our team of highly qualified Ayurvedic practitioners combines centuries-old wisdom with modern medical expertise for personalized healthcare.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="flex flex-wrap items-center gap-2 sm:gap-3 mt-3 sm:mt-4"
-              >
-                <div className="flex -space-x-2">
-                  {doctors.slice(0, 5).map((doc, i) => (
-                    <div key={i} className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border-2 border-white overflow-hidden">
-                      <img loading="lazy" decoding="async" src={doc.image} alt={doc.name} className="w-full h-full object-cover" />
-                    </div>
-                  ))}
-                  {doctors.length > 5 && (
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border-2 border-white bg-[#b89a65] flex items-center justify-center">
-                      <span className="text-white text-[8px] sm:text-[10px] font-bold">+{doctors.length - 5}</span>
-                    </div>
-                  )}
-                </div>
-                <span className="text-white/60 text-[10px] sm:text-xs">
-                  <span className="font-semibold text-white">{doctors.length}+</span> Expert Doctors
-                </span>
-              </motion.div>
-            </motion.div>
-          </div>
-        </motion.div>
-      </section>
+      <PageHero
+        eyebrow="Expert Doctors"
+        title={<>Meet Your <span className="italic text-gold-light">Ayurvedic</span> Doctors</>}
+        subtitle="Our team of highly qualified Ayurvedic practitioners combines centuries-old wisdom with modern medical expertise for personalized healthcare."
+      />
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Breadcrumb */}
@@ -563,7 +485,7 @@ export default function DoctorsPage() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}
-          className="mb-16"
+          className="mb-10"
         >
           <motion.h2
             variants={fadeInUp}

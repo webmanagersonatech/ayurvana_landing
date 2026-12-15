@@ -208,7 +208,7 @@ export default function SonaGramam() {
   }, []);
 
   return (
-    <section id="gramam" className="overflow-hidden bg-cream pt-20">
+    <section id="gramam" className="overflow-hidden bg-cream pt-8">
       <Reveal className="mx-auto max-w-7xl px-6">
         <div className="relative">
           {/* controls stay still while the slide moves */}
@@ -233,12 +233,14 @@ export default function SonaGramam() {
               animate="center"
               exit="exit"
             >
-              {/* right padding keeps the heading clear of the controls */}
+              {/* eyebrow + title stay narrow so they clear the controls */}
               <div className="section-head max-w-3xl md:max-w-[calc(100%-14rem)] lg:max-w-3xl">
                 <span className="section-label">{slide.eyebrow}</span>
                 <h2 className="section-title mt-3">{slide.title}</h2>
-                <p className="section-lead !max-w-2xl">{slide.lead}</p>
               </div>
+
+              {/* lead sits outside the capped block so it can run the full 7xl width */}
+              <p className="section-lead mt-4 w-full !max-w-7xl">{slide.lead}</p>
 
               <Photo
                 src={slide.image}

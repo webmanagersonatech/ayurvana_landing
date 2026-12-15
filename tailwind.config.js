@@ -71,11 +71,11 @@ module.exports = {
           "@apply mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-text-muted": {},
         },
         ".title-accent": { "@apply italic text-forest": {} },
-        ".section-head": { "@apply mb-14": {} },
+        ".section-head": { "@apply mb-6 lg:mb-6": {} },
         ".section-head.center": { "@apply text-center": {} },
         ".section-head.center .section-lead": { "@apply mx-auto": {} },
         ".card-title": { "@apply font-serif text-xl lg:text-2xl leading-snug text-text-dark": {} },
-        ".section-pad": { "@apply py-20 lg:py-28": {} },
+        ".section-pad": { "@apply py-8 lg:py-10": {} },
         ".card-text": { "@apply text-sm leading-relaxed text-text-muted": {} },
 
         ".on-dark .heading-1, .on-dark .section-title, .on-dark .card-title": { "@apply text-white": {} },

@@ -113,7 +113,7 @@ export default function Hero() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[center_54%] max-[701px]:object-[58%_center]"
+            className="object-cover object-[center_54%] max-[701px]:objlect-[58%_center]"
           />
 
           {/* shade layers */}
@@ -171,10 +171,8 @@ export default function Hero() {
           {/* bottom rail */}
           <div className="absolute bottom-0 left-[5.5%] right-[5.5%] grid min-h-[92px] grid-cols-[1fr_auto_1fr] items-center gap-6 border-t border-[rgba(240,223,200,.34)] uppercase max-[701px]:left-5 max-[701px]:right-5 max-[701px]:grid-cols-1 max-[701px]:justify-items-center max-[701px]:gap-0">
             <div className="flex flex-col gap-2 text-left max-[701px]:hidden">
-              <span className="text-[7px] tracking-[0.24em] text-[rgba(240,223,200,.62)]">
-                The approach
-              </span>
-              <span className="text-[9px] normal-case tracking-[0.1em] text-[#fff8ef]">
+
+              <span className="text-[12px] normal-case tracking-[0.1em] text-[#fff8ef]">
                 Ayurveda <i className="px-[5px] not-italic text-[#d0ad79]">·</i> Naturopathy{" "}
                 <i className="px-[5px] not-italic text-[#d0ad79]">·</i> Mindset Engineering
               </span>
@@ -193,12 +191,10 @@ export default function Hero() {
             </Link>
 
             <div className="flex flex-col gap-2 text-right max-[701px]:hidden">
-              <span className="text-[7px] tracking-[0.24em] text-[rgba(240,223,200,.62)]">
-                Find us
-              </span>
+
               <Link
                 href="/contact"
-                className="text-[9px] normal-case tracking-[0.1em] text-[#fff8ef] transition-colors hover:text-[#d0ad79]"
+                className="text-[12px] normal-case tracking-[0.1em] text-[#fff8ef] transition-colors hover:text-[#d0ad79]"
               >
                 Get in touch
                 <i className="px-[5px] not-italic text-[#d0ad79]">↗</i>

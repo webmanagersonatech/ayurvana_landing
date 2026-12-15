@@ -18,7 +18,7 @@ export default function Dining() {
   const s = slides[i];
   const go = (n: number) => setI((n + slides.length) % slides.length);
   return (
-    <section id="dining" className="py-20 lg:py-28 bg-cream-light">
+    <section id="dining" className="py-8 lg:py-10 bg-cream-light">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Sattvic dining"

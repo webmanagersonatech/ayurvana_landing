@@ -111,7 +111,7 @@ export default function About() {
             <div className="relative z-10">
               {/* Eyebrow */}
               <motion.div className="mb-4" variants={fadeInUp}>
-                <span className="section-label">Why Ayurvana</span>
+                <span className="section-label">Why Ayurvana ?</span>
               </motion.div>
 
               {/* Heading */}

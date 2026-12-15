@@ -15,7 +15,7 @@ const notes = [
 
 export default function Beyond() {
   return (
-    <section id="beyond" className="bg-forest-dark py-20 text-cream lg:py-28">
+    <section id="beyond" className="bg-forest-dark py-8 text-cream lg:py-10">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHead
           dark

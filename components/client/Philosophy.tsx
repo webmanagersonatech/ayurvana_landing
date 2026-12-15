@@ -9,7 +9,7 @@ const pillars = [
 /** "Come for the treatment. Stay for the village." — client's philosophy chapter */
 export default function Philosophy() {
   return (
-    <section id="philosophy" className="overflow-hidden bg-cream-light py-[clamp(86px,10vw,140px)]">
+    <section id="philosophy" className="overflow-hidden bg-cream-light py-12 lg:py-16">
       <div className="mx-auto max-w-[1320px] px-[18px] sm:px-8">
         <header className="mx-auto mb-[clamp(34px,5.5vw,76px)] max-w-[930px] text-center">
           <Reveal>

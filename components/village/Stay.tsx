@@ -17,7 +17,7 @@ const tariff = [
 
 export default function Stay() {
   return (
-    <section id="stay" className="py-20 lg:py-28 bg-cream-light">
+    <section id="stay" className="py-8 lg:py-10 bg-cream-light">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Rooms, cottages and tariffs"

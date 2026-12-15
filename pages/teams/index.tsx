@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { motion } from "framer-motion";
 import {
     Users,
@@ -436,58 +437,11 @@ export default function TeamsPage() {
             <Toaster />
 
        {/* Hero Section - Team */}
-<section className="relative bg-[#873f2b] overflow-hidden">
-  <motion.div
-    initial={{ opacity: 0, scale: 1.05 }}
-    animate={{ opacity: 1, scale: 1 }}
-    transition={{ duration: 1 }}
-    className="relative h-[260px] sm:h-[280px] md:h-[320px] lg:h-[350px]"
-  >
-    <img loading="lazy" decoding="async"
-      src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=1200&q=80"
-      alt="Ayurvedic team and practitioners"
-      className="absolute inset-0 w-full h-full object-cover opacity-20"
-    />
-    <div className="absolute inset-0 bg-gradient-to-r from-forest-dark/80 via-forest/60 to-transparent" />
-
-    <div className="relative h-full pt-28 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col justify-center">
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="max-w-xl lg:max-w-2xl"
-      >
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-[10px] sm:text-xs font-semibold tracking-[0.15em] text-[#b89a65] uppercase"
-        >
-          Our Team
-        </motion.span>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white mt-2 sm:mt-3 leading-tight"
-        >
-          Meet Our{" "}
-          <span className="italic text-[#b89a65]">Ayurvedic</span> Experts
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-          className="text-white/70 text-xs sm:text-sm md:text-base mt-2 sm:mt-3 leading-relaxed max-w-sm sm:max-w-md"
-        >
-          Our experienced practitioners combine ancient Ayurvedic wisdom with modern healthcare expertise for the best wellness solutions.
-        </motion.p>
-      </motion.div>
-    </div>
-  </motion.div>
-</section>
+<PageHero
+        eyebrow="Our Team"
+        title={<>Meet Our <span className="italic text-gold-light">Ayurvedic</span> Experts</>}
+        subtitle="Our experienced practitioners combine ancient Ayurvedic wisdom with modern healthcare expertise for the best wellness solutions."
+      />
 
             <div className="max-w-7xl mx-auto px-6 py-8">
                 {/* Breadcrumb */}

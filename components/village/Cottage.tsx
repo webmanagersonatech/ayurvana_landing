@@ -10,7 +10,7 @@ const gallery = [
 
 export default function Cottage() {
   return (
-    <section id="cottage-design" className="pt-20 lg:pt-28 pb-12 bg-cream">
+    <section id="cottage-design" className="pt-8 lg:pt-10 pb-6 bg-cream">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="The private cottages · Design story"

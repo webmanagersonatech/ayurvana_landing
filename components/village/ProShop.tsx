@@ -11,7 +11,7 @@ const items = [
 
 export default function ProShop() {
   return (
-    <section id="proshop" className="py-20 lg:py-28 bg-cream-light">
+    <section id="proshop" className="py-8 lg:py-10 bg-cream-light">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
         <Reveal>
           <Photo src="pro-shop.jpg" alt="Ayurvana Pro Shop display" className="h-[340px] lg:h-[560px]" />

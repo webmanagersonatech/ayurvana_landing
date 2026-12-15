@@ -7,6 +7,7 @@ export default function DayPage() {
       title="A Day at Ayurvana | Daily Rhythm at the Wellness Village, Salem"
       description="An illustrative day at Ayurvana: yoga at sunrise, physician-guided treatments, Sattvic meals, craft workshops and evenings at the amphitheatre."
       bgImage="/images/bg.webp"
+      eyebrow="Daily rhythm"
       heading={
         <>
           A day in{" "}

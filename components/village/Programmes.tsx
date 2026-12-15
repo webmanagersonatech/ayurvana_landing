@@ -26,7 +26,7 @@ export default function Programmes() {
   const [i, setI] = useState(0);
   const s = stays[i];
   return (
-    <section id="programmes" className="py-20 lg:py-28 bg-cream">
+    <section id="programmes" className="py-8 lg:py-10 bg-cream">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Stay longer · Seven · Fourteen · Twenty one"

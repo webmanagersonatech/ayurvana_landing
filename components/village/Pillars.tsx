@@ -1,4 +1,7 @@
-import { Note, Reveal, SectionHead } from "./ui";
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/router";
+import { motion } from "framer-motion";
+import { Note, SectionHead } from "./ui";
 
 const pillars: [string, string, string, string, string][] = [
   ["Pain Management", "the back, the neck, the knees", "Chronic pain is the most common reason guests come, and the one Ayurveda and physiotherapy answer best together. Warm medicated oil held in a dough ring over the lower back, knee or neck, herbal bundles pressed along the spine, and a clinician's hands and instruments where the body needs more than warmth. For old injuries, stiff joints, the shoulders of people who sit, and pain that tablets only postpone.", "Kati, Janu and Greeva Basti · Kizhi · Manual therapy and traction · TENS and interferential therapy · Hot and cold packs", "pain"],
@@ -13,9 +16,48 @@ const pillars: [string, string, string, string, string][] = [
   ["Sports Medicine", "injury recovery and flexibility", "For athletes, weekend runners and anyone a surgeon has sent to recover: a physiotherapist in the gymnasium, a staged plan written with your surgeon's notes, strengthening, stretching and range of motion work, cryotherapy for the fresh strain and ultrasound for the slow tendon, and Kizhi for the joints that still ache afterwards. Progress is shared with your doctor at home on request.", "Therapeutic exercise and strengthening · Stretching and range of motion · Deep tissue massage · Cryotherapy and therapeutic ultrasound · Post operative rehabilitation", "sports"],
 ];
 
+const idFromHash = (hash: string) => {
+  const m = hash.match(/^#pillar-(.+)$/);
+  return m && pillars.some((p) => p[4] === m[1]) ? m[1] : null;
+};
+
 export default function Pillars() {
+  const router = useRouter();
+  const [active, setActive] = useState<string | null>(null);
+
+  /* Wheel on the home page links to /wellness#pillar-<id>; follow that hash,
+     both on first load and on client-side navigation. */
+  useEffect(() => {
+    const sync = () => {
+      const id = idFromHash(window.location.hash);
+      setActive(id);
+      if (id) {
+        // the chosen card is now first, so bring the section top into view
+        setTimeout(() => {
+          document.getElementById("pillars")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      }
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [router.asPath]);
+
+  const choose = useCallback((id: string | null) => {
+    setActive(id);
+    const url = window.location.pathname + window.location.search + (id ? `#pillar-${id}` : "#pillars");
+    window.history.replaceState(null, "", url);
+  }, []);
+
+  // chosen pillar first, the other nine keep their order behind it
+  const ordered = active
+    ? [...pillars].sort((a, b) => (a[4] === active ? -1 : b[4] === active ? 1 : 0))
+    : pillars;
+  const number = (id: string) => String(pillars.findIndex((p) => p[4] === id) + 1).padStart(2, "0");
+  const activeTitle = pillars.find((p) => p[4] === active)?.[0];
+
   return (
-    <section id="pillars" className="py-20 lg:py-28 bg-[#27352F] text-cream">
+    <section id="pillars" className="py-8 lg:py-10 bg-[#27352F] text-cream">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           dark
@@ -24,21 +66,54 @@ export default function Pillars() {
         >
          The ten pillars of care
         </SectionHead>
+
+        {active && (
+          <div className="mb-5 flex flex-wrap items-center gap-3 text-xs tracking-[0.18em] uppercase text-gold-light">
+            <span>Showing: {activeTitle}</span>
+            <button
+              type="button"
+              onClick={() => choose(null)}
+              className="rounded-full border border-gold-light px-4 py-1.5 hover:bg-gold-light hover:text-[#27352F] transition-colors"
+            >
+              Show all ten
+            </button>
+          </div>
+        )}
+
         <div className="grid md:grid-cols-2 gap-5">
-          {pillars.map(([title, tagline, body, catalogue, id], i) => (
-            <Reveal key={id} delay={(i % 2) * 0.06}>
-              <article id={`pillar-${id}`} className="ui-card-dark on-dark h-full">
-                <p className="text-xs tracking-[0.2em] uppercase mb-3 text-gold-light">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="card-title">{title}</h3>
-                <p className="font-serif italic text-gold-light mt-1 mb-3">{tagline}</p>
-                <p className="card-text">{body}</p>
-                <p className="mt-4 text-xs leading-relaxed text-white/70">
-                  <b className="tracking-[0.18em] uppercase text-gold-light font-medium">From the catalogue </b>
-                  {catalogue}
-                </p>
-              </article>
-            </Reveal>
-          ))}
+          {ordered.map(([title, tagline, body, catalogue, id]) => {
+            const isActive = active === id;
+            const dimmed = active !== null && !isActive;
+            return (
+              <motion.div
+                key={id}
+                layout="position"
+                transition={{ type: "spring", stiffness: 160, damping: 24 }}
+                className={isActive ? "md:col-span-2" : ""}
+              >
+                <article
+                  id={`pillar-${id}`}
+                  onClick={dimmed ? () => choose(id) : undefined}
+                  className={`ui-card-dark on-dark h-full transition-all duration-500 ${
+                    isActive ? "!border-gold-light bg-white/5" : ""
+                  } ${
+                    dimmed
+                      ? "opacity-40 blur-[3px] scale-[0.98] cursor-pointer hover:opacity-70 hover:blur-[1px]"
+                      : ""
+                  }`}
+                >
+                  <p className="text-xs tracking-[0.2em] uppercase mb-3 text-gold-light">{number(id)}</p>
+                  <h3 className="card-title">{title}</h3>
+                  <p className="font-serif italic text-gold-light mt-1 mb-3">{tagline}</p>
+                  <p className="card-text">{body}</p>
+                  <p className="mt-4 text-xs leading-relaxed text-white/70">
+                    <b className="tracking-[0.18em] uppercase text-gold-light font-medium">From the catalogue </b>
+                    {catalogue}
+                  </p>
+                </article>
+              </motion.div>
+            );
+          })}
         </div>
         <p className="mt-10 font-serif italic text-2xl text-gold-light">Nothing here is sold. Everything here is prescribed.</p>
         <Note dark>

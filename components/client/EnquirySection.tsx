@@ -45,7 +45,7 @@ export default function EnquirySection() {
   }
 
   return (
-    <section id="contact" className="bg-forest-dark py-[110px] text-cream">
+    <section id="contact" className="bg-forest-dark py-14 lg:py-16 text-cream">
       <div className="mx-auto grid max-w-[1280px] items-start gap-9 px-[22px] lg:grid-cols-[.9fr_1.1fr] lg:gap-[10%] lg:px-8">
         <Reveal>
           <div className="text-[9px] font-semibold uppercase tracking-[0.28em] text-gold-light">Begin your journey</div>

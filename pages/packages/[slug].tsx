@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -98,61 +99,36 @@ export default function CenterProfile({ center, others }: Props) {
 
       <main className="bg-cream min-h-screen pb-24">
         {/* Hero */}
-        <section className="relative bg-forest-dark pt-32 pb-14 overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, #f5eee2 1px, transparent 0)",
-              backgroundSize: "26px 26px",
-            }}
-          />
-          <div className="relative max-w-7xl mx-auto px-6">
-            <nav className="flex items-center gap-2 text-sm text-cream/50 mb-8">
-              <Home className="w-3.5 h-3.5" />
-              <Link href="/" className="hover:text-cream transition-colors">Home</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/packages" className="hover:text-cream transition-colors">Packages</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-cream/80">{center.name}</span>
-            </nav>
+        <PageHero eyebrow="Market Profile" title={center.name} subtitle={center.positioning} />
 
-            <span className="text-gold-light text-xs font-semibold tracking-widest uppercase">
-              Market Profile
-            </span>
-            <h1 className="font-serif text-3xl md:text-5xl text-white mt-3 leading-tight max-w-3xl">
-              {center.name}
-            </h1>
+        {/* Profile stats */}
+        <section className="bg-cream-light border-b border-forest/10 py-6">
+          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center gap-x-10 gap-y-4">
             {center.location && (
-              <p className="flex items-center gap-1.5 text-cream/60 text-sm mt-3">
+              <p className="flex items-center gap-1.5 text-text-muted text-sm">
                 <MapPin className="w-4 h-4" strokeWidth={1.5} />
                 {center.location}
               </p>
             )}
-            <p className="text-cream/70 mt-5 max-w-2xl leading-relaxed">{center.positioning}</p>
-
-            {/* Quick stats */}
-            <div className="flex flex-wrap gap-x-10 gap-y-4 mt-9 pt-7 border-t border-white/10">
-              <div>
-                <p className="text-white font-serif text-2xl">{center.categories.length}</p>
-                <p className="text-cream/50 text-xs mt-1">Treatment categories</p>
-              </div>
-              <div>
-                <p className="text-white font-serif text-2xl">{center.packages.length}</p>
-                <p className="text-cream/50 text-xs mt-1">Package tiers</p>
-              </div>
-              {entryPackage && (
-                <div>
-                  <p className="text-white font-serif text-2xl">{entryPackage.price.split("–")[0].trim()}</p>
-                  <p className="text-cream/50 text-xs mt-1">Starting from ({entryPackage.duration})</p>
-                </div>
-              )}
+            <div>
+              <p className="text-text-dark font-serif text-2xl">{center.categories.length}</p>
+              <p className="text-text-light text-xs mt-1">Treatment categories</p>
             </div>
+            <div>
+              <p className="text-text-dark font-serif text-2xl">{center.packages.length}</p>
+              <p className="text-text-light text-xs mt-1">Package tiers</p>
+            </div>
+            {entryPackage && (
+              <div>
+                <p className="text-text-dark font-serif text-2xl">{entryPackage.price.split("–")[0].trim()}</p>
+                <p className="text-text-light text-xs mt-1">Starting from ({entryPackage.duration})</p>
+              </div>
+            )}
           </div>
         </section>
 
         {/* Treatments grid */}
-        <section className="max-w-7xl mx-auto px-6 mt-14">
+        <section className="max-w-7xl mx-auto px-6 mt-10">
           <div className="flex items-center gap-2 mb-6">
             <LayoutGrid className="w-5 h-5 text-forest-light" strokeWidth={1.5} />
             <h2 className="font-serif text-2xl text-text-dark">Treatments &amp; Programs</h2>
@@ -179,7 +155,7 @@ export default function CenterProfile({ center, others }: Props) {
         </section>
 
         {/* Packages */}
-        <section className="max-w-7xl mx-auto px-6 mt-14">
+        <section className="max-w-7xl mx-auto px-6 mt-10">
           <div className="flex items-center gap-2 mb-6">
             <IndianRupee className="w-5 h-5 text-forest-light" strokeWidth={1.5} />
             <h2 className="font-serif text-2xl text-text-dark">Package Pricing</h2>
@@ -209,7 +185,7 @@ export default function CenterProfile({ center, others }: Props) {
         </section>
 
         {/* Room tariff */}
-        <section className="max-w-7xl mx-auto px-6 mt-14">
+        <section className="max-w-7xl mx-auto px-6 mt-10">
           <div className="flex items-center gap-2 mb-6">
             <BedDouble className="w-5 h-5 text-forest-light" strokeWidth={1.5} />
             <h2 className="font-serif text-2xl text-text-dark">Room Tariff</h2>
@@ -247,7 +223,7 @@ export default function CenterProfile({ center, others }: Props) {
 
         {/* Ayurvana comparison CTA */}
         {matchedPackage && entryPackage && (
-          <section className="max-w-7xl mx-auto px-6 mt-16">
+          <section className="max-w-7xl mx-auto px-6 mt-10">
             <div className="bg-forest rounded-2xl p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <span className="text-gold-light text-xs font-semibold tracking-widest uppercase">
@@ -274,7 +250,7 @@ export default function CenterProfile({ center, others }: Props) {
 
         {/* Other centers */}
         {others.length > 0 && (
-          <section className="max-w-7xl mx-auto px-6 mt-16">
+          <section className="max-w-7xl mx-auto px-6 mt-10">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-serif text-2xl text-text-dark">Other Profiles</h2>
               <Link href="/packages" className="text-forest text-sm font-medium inline-flex items-center gap-1 hover:gap-2 transition-all">
@@ -301,7 +277,7 @@ export default function CenterProfile({ center, others }: Props) {
           </section>
         )}
 
-        <section className="max-w-3xl mx-auto px-6 mt-16 text-center">
+        <section className="max-w-3xl mx-auto px-6 mt-10 text-center">
           <Link href="/packages" className="text-text-muted text-sm inline-flex items-center gap-1.5 hover:text-forest transition-colors mb-6">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to all profiles
           </Link>

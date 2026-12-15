@@ -18,7 +18,7 @@ export default function Furniture() {
   const [open, setOpen] = useState<string[] | null>(null);
   const shown = pieces.filter((p) => f === "All pieces" || p[3] === f);
   return (
-    <section id="furniture" className="py-20 lg:py-28 bg-cream-dark">
+    <section id="furniture" className="py-8 lg:py-10 bg-cream-dark">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Bespoke furniture · Sona Gramam"

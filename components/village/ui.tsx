@@ -39,10 +39,18 @@ export function SectionHead({
   center?: boolean;
 }) {
   return (
-    <Reveal className={`section-head max-w-3xl ${center ? "center mx-auto" : ""} ${dark ? "on-dark" : ""}`}>
+    <Reveal
+      className={`section-head w-full max-w-7xl mx-auto ${
+        center ? "center text-center" : ""
+      } ${dark ? "on-dark" : ""}`}
+    >
       <span className="section-label">{eyebrow}</span>
       <h2 className="section-title mt-3">{children}</h2>
-      {lead && <p className="section-lead !max-w-2xl">{lead}</p>}
+      {lead && (
+    <p className="section-lead !max-w-7xl">
+          {lead}
+        </p>
+      )}
     </Reveal>
   );
 }
@@ -50,7 +58,7 @@ export function SectionHead({
 export function Note({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
     <p
-      className={`mt-8 text-xs leading-relaxed max-w-3xl ${
+      className={`mt-5 text-xs leading-relaxed max-w-3xl ${
         dark ? "text-white/65" : "text-text-light"
       }`}
     >

@@ -21,7 +21,7 @@ export default function Day() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Full day");
   const items = schedule.filter((s) => tab === "Full day" || s.period === tab);
   return (
-    <section id="day" className="py-20 lg:py-28 bg-cream-dark">
+    <section id="day" className="py-8 lg:py-10 bg-cream-dark">
       <div className="max-w-5xl mx-auto px-6">
         <SectionHead
           eyebrow="A day in Ayurvana"

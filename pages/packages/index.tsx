@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import Head from "next/head";
 import Link from "next/link";
 import { MapPin, ShieldCheck, ArrowRight, LayoutGrid, IndianRupee } from "lucide-react";
@@ -17,21 +18,11 @@ export default function ComparePage() {
 
       <main className="bg-cream min-h-screen pb-24">
         {/* Header */}
-        <section className="bg-forest pt-32 pb-16 px-6 text-center">
-          <span className="text-gold-light text-xs font-semibold tracking-widest uppercase">
-            Industry Benchmarking
-          </span>
-          <h1 className="font-serif text-3xl md:text-5xl text-white mt-3 leading-tight">
-            How Ayurvana Compares
-            <br />
-            <span className="italic text-gold-light">Across the Wellness Market</span>
-          </h1>
-          <p className="text-white/80 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">
-            A transparent look at treatments, programs and tariffs offered by leading
-            Ayurveda, naturopathy and wellness retreats. Open a center's profile below
-            for its full treatment menu, package pricing and room tariff.
-          </p>
-        </section>
+        <PageHero
+          eyebrow="Industry Benchmarking"
+          title={<>How Ayurvana Compares <span className="italic text-gold-light">Across the Wellness Market</span></>}
+          subtitle="A transparent look at treatments, programs and tariffs offered by leading Ayurveda, naturopathy and wellness retreats."
+        />
 
         {/* Ayurvana packages recap */}
         <section className="max-w-6xl mx-auto px-6 -mt-10">
@@ -59,7 +50,7 @@ export default function ComparePage() {
         </section>
 
         {/* Center directory */}
-        <section className="max-w-7xl mx-auto px-6 mt-16">
+        <section className="max-w-7xl mx-auto px-6 mt-10">
           <div className="flex items-center justify-between mb-8">
             <h2 className="font-serif text-2xl md:text-3xl text-text-dark">
               Center-Wise Profiles
@@ -112,7 +103,7 @@ export default function ComparePage() {
           </div>
         </section>
 
-        <section className="max-w-3xl mx-auto px-6 mt-16 text-center">
+        <section className="max-w-3xl mx-auto px-6 mt-10 text-center">
           <p className="text-text-light text-xs leading-relaxed">
             Figures are compiled from publicly listed and shared tariff information for
             competitive benchmarking as of the date of research. Prices are indicative and

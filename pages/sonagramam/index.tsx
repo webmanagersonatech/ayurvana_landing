@@ -1,3 +1,4 @@
+import PageHero from "../../components/PageHero";
 import { motion } from "framer-motion";
 import {
   Leaf,
@@ -200,86 +201,18 @@ export default function SonaGramaPage() {
       <Toaster position="top-right" />
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-[#873f2b] to-[#743927] overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="relative h-[450px] md:h-[500px]"
+      <PageHero
+        eyebrow="Heritage Wellness Resort"
+        title={<>Welcome to <span className="italic text-gold-light">SonaGrama</span></>}
+        subtitle="Experience holistic healing through personalized treatments, yoga sessions, and natural therapies in a peaceful environment."
+      >
+        <button
+          onClick={handleBookNow}
+          className="px-6 py-3 bg-[#b89a65] text-white text-sm font-semibold hover:bg-[#9a7f4f] transition-all duration-300 shadow-lg"
         >
-          <img loading="lazy" decoding="async"
-            src="/images/bg.webp"
-            alt="SonaGrama Wellness Resort"
-            className="absolute inset-0 w-full h-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-dark/80 via-forest/60 to-transparent" />
-
-          {/* Decorative elements */}
-          <div className="absolute top-20 right-20 opacity-5">
-            <Leaf className="w-96 h-96 text-white" />
-          </div>
-       
-
-          <div className="relative pt-28 max-w-7xl mx-auto px-4 sm:px-6 h-full flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="max-w-3xl"
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="flex items-center gap-3 mb-4"
-              >
-                <Leaf className="w-5 h-5 text-[#b89a65]" />
-                <span className="text-xs font-semibold tracking-[0.2em] text-[#b89a65] uppercase">
-                  Heritage Wellness Resort
-                </span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight"
-              >
-                Welcome to{" "}
-                <span className="text-[#b89a65]">SonaGrama</span>
-              </motion.h1>
-
-            
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-                className="text-[#b89a65] text-sm sm:text-base mt-2 font-medium"
-              >
-                Experience holistic healing through personalized treatments, yoga sessions, and natural therapies in a peaceful environment.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-                className="flex flex-wrap gap-3 mt-6"
-              >
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  onClick={handleBookNow}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-6 py-3 bg-[#b89a65] text-white  text-sm font-semibold hover:bg-[#9a7f4f] transition-all duration-300 shadow-lg"
-                >
-                  Book Your Stay
-                </motion.button>
-
-              </motion.div>
-            </motion.div>
-          </div>
-        </motion.div>
-      </section>
+          Book Your Stay
+        </button>
+      </PageHero>
       <div>
         <div className="max-w-7xl mx-auto px-6 py-8">
           {/* Breadcrumb */}

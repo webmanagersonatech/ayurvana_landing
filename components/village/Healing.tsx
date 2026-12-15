@@ -9,7 +9,7 @@ const programmes = [
 
 export default function Healing() {
   return (
-    <section id="healing" className="py-20 lg:py-28 bg-cream">
+    <section id="healing" className="py-8 lg:py-10 bg-cream">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHead
           eyebrow="Heal"
