@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { motion } from "framer-motion";
 import { Note, SectionHead } from "./ui";
 
 const pillars: [string, string, string, string, string][] = [
@@ -21,33 +20,6 @@ const idFromHash = (hash: string) => {
   return m && pillars.some((p) => p[4] === m[1]) ? m[1] : null;
 };
 
-function Details({ pillar }: { pillar: (typeof pillars)[number] }) {
-  const [title, tagline, body, catalogue] = pillar;
-  return (
-    <motion.div
-      key={pillar[4]}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-    >
-      <h3 className="hidden lg:block font-serif text-4xl text-cream">{title}</h3>
-      <p className="font-serif italic text-lg text-gold-light lg:mt-2">{tagline}</p>
-      <p className="mt-5 text-[15px] leading-7 text-white/80">{body}</p>
-
-      <div className="mt-7 border-t border-white/10 pt-6">
-        <p className="text-[11px] tracking-[0.2em] uppercase text-gold-light">From the catalogue</p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {catalogue.split(" · ").map((item) => (
-            <li key={item} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/75">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Pillars() {
   const router = useRouter();
   const [active, setActive] = useState<string | null>(null);
@@ -62,9 +34,8 @@ export default function Pillars() {
       clearTimeout(timer);
       if (id) {
         timer = setTimeout(() => {
-          const desktop = window.matchMedia("(min-width: 1024px)").matches;
           document
-            .getElementById(desktop ? "pillars" : `pillar-${id}`)
+            .getElementById("pillars")
             ?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 60);
       }
@@ -83,7 +54,6 @@ export default function Pillars() {
     window.history.replaceState(window.history.state, "", url);
   }, []);
 
-  // desktop always shows one pillar; mobile starts with all closed
   const selected = pillars.find((p) => p[4] === active) ?? pillars[0];
 
   return (
@@ -93,56 +63,60 @@ export default function Pillars() {
           The ten pillars of care
         </SectionHead>
 
-        <div className="mt-8 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-14 items-start">
-          <ul className="border-t border-white/10">
-            {pillars.map((p, i) => {
-              const id = p[4];
-              const current = selected[4] === id;
-              const open = active === id;
-              return (
-                <li key={id} id={`pillar-${id}`} className="border-b border-white/10 scroll-mt-24">
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => {
-                      const desktop = window.matchMedia("(min-width: 1024px)").matches;
-                      choose(open && !desktop ? null : id);
-                    }}
-                    className={`group flex w-full items-center gap-4 py-4 text-left border-l-2 pl-4 pr-2 transition-colors
-                      focus:outline-none focus-visible:ring-1 focus-visible:ring-gold-light
-                      ${open ? "border-l-gold-light bg-white/5" : "border-l-transparent hover:bg-white/[0.03]"}
-                      ${current ? "lg:border-l-gold-light lg:bg-white/5" : ""}`}
-                  >
-                    <span className="w-6 text-[11px] tracking-[0.15em] text-gold-light">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={`flex-1 font-serif text-xl transition-colors ${
-                        open ? "text-cream" : "text-white/65 group-hover:text-cream"
-                      } ${current ? "lg:text-cream" : ""}`}
-                    >
-                      {p[0]}
-                    </span>
-                    <span
-                      aria-hidden
-                      className={`text-gold-light transition-transform duration-300 lg:rotate-0 ${open ? "rotate-90" : ""}`}
-                    >
-                      →
-                    </span>
-                  </button>
-                  {open && (
-                    <div className="lg:hidden px-5 pt-3 pb-7">
-                      <Details pillar={p} />
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-5 gap-px bg-[#C9A961]/30 border border-[#C9A961]/30">
+          {pillars.map((p, i) => {
+            const on = selected[4] === p[4];
+            return (
+              <button
+                key={p[4]}
+                id={`pillar-${p[4]}`}
+                type="button"
+                aria-pressed={on}
+                onClick={() => choose(p[4])}
+                className={`scroll-mt-24 flex min-h-[7.5rem] flex-col justify-between p-4 text-left transition-colors duration-300 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-cream ${
+                  on ? "bg-[#C9A961] text-[#27352F]" : "bg-[#27352F] text-cream hover:bg-[#31433B]"
+                }`}
+              >
+                <span className={`text-[11px] tracking-[0.2em] ${on ? "" : "text-gold-light"}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-serif text-lg lg:text-xl leading-tight">{p[0]}</span>
+              </button>
+            );
+          })}
+        </div>
 
-          <div className="hidden lg:block sticky top-28 rounded-2xl border border-white/10 bg-white/[0.04] p-10">
-            <Details key={selected[4]} pillar={selected} />
-          </div>
+        {/* all ten panels share one grid cell, so the height never jumps */}
+        <div className="grid bg-[#F5F0E4] text-[#27352F]">
+          {pillars.map(([title, tagline, body, catalogue, id]) => {
+            const shown = selected[4] === id;
+            return (
+              <div
+                key={id}
+                aria-hidden={!shown}
+                className={`[grid-area:1/1] grid lg:grid-cols-[3fr_2fr] transition-opacity duration-500 ${
+                  shown ? "opacity-100 visible" : "opacity-0 invisible"
+                }`}
+              >
+                <div className="p-7 lg:p-12">
+                  <p className="font-serif italic text-[#8A6D2B]">{tagline}</p>
+                  <h3 className="mt-2 font-serif text-3xl lg:text-5xl">{title}</h3>
+                  <p className="mt-6 text-[15px] leading-7 text-[#27352F]/80">{body}</p>
+                </div>
+                <div className="p-7 lg:p-12 border-t lg:border-t-0 lg:border-l border-[#27352F]/15">
+                  <p className="text-[11px] tracking-[0.2em] uppercase text-[#8A6D2B]">From the catalogue</p>
+                  <ul className="mt-3">
+                    {catalogue.split(" · ").map((item) => (
+                      <li key={item} className="flex gap-3 border-b border-[#27352F]/10 py-3 text-sm last:border-b-0">
+                        <span aria-hidden className="text-[#8A6D2B]">✦</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-14 text-center">
