@@ -3,7 +3,7 @@ import { Card, Photo, Reveal, SectionHead } from "./ui";
 const rooms = [
   ["rooms-standard.jpg", "Two-storey guest accommodation", "Rooms", "About 600 sq ft, sleeping up to five, so families stay together.", "From ₹6,000 per person / night"],
   ["rooms-balcony.jpg", "Guest room exterior", "Balcony rooms", "Eight of the eighteen rooms open onto balconies over the water.", "Tariff by occupancy"],
-  ["cottage-exterior.jpg", "Private cottage exterior", "Private cottages", "A living room on a raised timber platform, an indoor bath and an open air bath under a pergola, on Athangudi tiles handmade in Chettinad.", "Tariff on request"],
+  ["cottages_luxury_room_01.webp", "Private cottage exterior", "Private cottages", "A living room on a raised timber platform, an indoor bath and an open air bath under a pergola, on Athangudi tiles handmade in Chettinad.", "Tariff on request"],
   ["she-room.jpg", "She Room accommodation wing", "She Room & He Room", "For those travelling alone: a bed in a shared, single gender room.", "₹4,500 per bed / night"],
 ];
 const tariff = [

@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DM_Sans, Italiana } from "next/font/google";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion, type TargetAndTransition } from "framer-motion";
 import { X } from "lucide-react";
 import AyurvedicBookingForm from "./Booking";
 
@@ -27,6 +27,113 @@ const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600"
 
 // Where the hero links go. Change these to match your pages and section ids.
 const links = { wellness: "/wellness", stay: "/stay", discover: "#about" };
+
+// Your 4 hero images (put them in /public/images)
+const slides = [
+  { src: "/images/hero-1.webp", alt: "Ayurvana village pond at dusk" },
+  { src: "/images/ayurvana/site_view_01.webp", alt: "Ayurvana view 2" },
+  { src: "/images/ayurvana/dining_block_interior_01.webp", alt: "Ayurvana view 3" },
+  { src: "/images/ayurvana/site_plan_night_view.webp", alt: "Ayurvana view 4" },
+];
+
+const SLIDE_TIME = 5500; // ms between changes
+const HIDE_TIME = 1.6; // seconds the 3D hide takes
+
+// How each image leaves (same order as `slides`)
+const exits = [
+  { origin: "0% 50%", to: { rotateY: -75, scale: 1.15 } }, // door opens left
+  { origin: "50% 0%", to: { rotateX: 75, scale: 1.15 } }, // flips up
+  { origin: "100% 50%", to: { rotateY: 75, scale: 1.15 } }, // door opens right
+  { origin: "50% 50%", to: { rotateZ: 4, scale: 1.7 } }, // zooms through camera
+];
+
+function HeroSlider() {
+  const [{ active, prev }, setSlide] = useState<{ active: number; prev: number | null }>({
+    active: 0,
+    prev: null,
+  });
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const start = () => {
+      clearTimeout(timer);
+      if (document.hidden) return; // pause in background tabs
+      timer = setTimeout(
+        () => setSlide({ active: (active + 1) % slides.length, prev: active }),
+        SLIDE_TIME
+      );
+    };
+    start();
+    document.addEventListener("visibilitychange", start);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", start);
+    };
+  }, [active]);
+
+  const flat = { rotateX: 0, rotateY: 0, rotateZ: 0 };
+
+  return (
+    <div className="absolute inset-0 isolate z-0 overflow-hidden [perspective:1400px]">
+      {slides.map((slide, i) => {
+        const leaving = i === prev;
+        const showing = i === active;
+
+        let animate: TargetAndTransition;
+        if (showing) {
+          animate = {
+            ...flat,
+            opacity: 1,
+            scale: reduceMotion ? 1 : [1.18, 1.02],
+            transition: {
+              default: { duration: 0 },
+              scale: { duration: reduceMotion ? 0 : SLIDE_TIME / 1000 + HIDE_TIME, ease: "easeOut" },
+            },
+          };
+        } else if (leaving) {
+          animate = {
+            ...flat,
+            ...(reduceMotion ? {} : exits[i % exits.length].to),
+            opacity: 0,
+            transition: {
+              duration: HIDE_TIME,
+              ease: [0.7, 0, 0.25, 1],
+              opacity: { duration: HIDE_TIME * 0.45, delay: HIDE_TIME * 0.55 },
+            },
+          };
+        } else {
+          animate = { ...flat, opacity: 0, scale: 1.18, transition: { duration: 0 } };
+        }
+
+        return (
+          <motion.div
+            key={slide.src}
+            className="absolute inset-0 will-change-transform [backface-visibility:hidden]"
+            initial={{ opacity: i === 0 ? 1 : 0 }}
+            animate={animate}
+            style={{
+              // leaving image stays on top; next image is already full-screen under it
+              zIndex: leaving ? 2 : showing ? 1 : 0,
+              transformOrigin: leaving ? exits[i % exits.length].origin : "50% 50%",
+            }}
+            aria-hidden={!showing}
+          >
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              priority={i === 0}
+              loading={i === 0 ? undefined : "eager"}
+              sizes="100vw"
+              className="object-cover object-[center_54%] max-[701px]:object-[58%_center]"
+            />
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
 
 // Today's date in the visitor's local time (YYYY-MM-DD)
 const getToday = () => {
@@ -107,14 +214,7 @@ export default function Hero() {
         <div
           className={`relative grid h-[100svh] max-h-[980px] min-h-[620px] place-items-center overflow-hidden bg-[#30231c] text-center font-light text-white ${dmSans.className}`}
         >
-          <Image
-            src="/images/hero-1.webp"
-            alt="Ayurvana village pond at dusk"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_54%] max-[701px]:objlect-[58%_center]"
-          />
+          <HeroSlider />
 
           {/* shade layers */}
           <div className="absolute inset-0 [background:linear-gradient(180deg,rgba(31,22,16,.34),rgba(31,22,16,.08)_34%,rgba(31,22,16,.4)),radial-gradient(rgba(31,22,16,.1),rgba(31,22,16,.35)_72%),linear-gradient(90deg,rgba(30,23,18,.68),rgba(33,22,12,.2)_62%,rgba(29,20,12,.08)),linear-gradient(0deg,rgba(29,20,12,.78),transparent_64%)]" />

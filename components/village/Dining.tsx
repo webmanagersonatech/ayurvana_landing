@@ -3,9 +3,9 @@ import { Card, Reveal, SectionHead } from "./ui";
 import { IMG } from "./ui";
 
 const slides = [
-  { img: "dining-hall.jpg", alt: "Central dining hall view", tag: "01 / The dining hall", title: "The heart of the village.", text: "Long tables under a jute canopy, a skylight down the spine, a lotus bowl at the centre." },
-  { img: "dining-tables.jpg", alt: "Long dining tables", tag: "02 / Your physician's notes", title: "Your notes reach the cook before you do.", text: "Fresh, seasonal, lightly spiced Sattvic cooking, written to your chart." },
-  { img: "dining-evening.jpg", alt: "Dining hall in evening light", tag: "03 / Dinner before dark", title: "Light, early and unhurried.", text: "Eaten before dark, as Ayurveda has always advised." },
+  { img: "dining_block_interior_01.webp", alt: "Central dining hall view", tag: "01 / The dining hall", title: "The heart of the village.", text: "Long tables under a jute canopy, a skylight down the spine, a lotus bowl at the centre." },
+  { img: "dining_exterior_01.webp", alt: "Long dining tables", tag: "02 / Your physician's notes", title: "Your notes reach the cook before you do.", text: "Fresh, seasonal, lightly spiced Sattvic cooking, written to your chart." },
+  { img: "dining_reception.webp", alt: "Dining hall in evening light", tag: "03 / Dinner before dark", title: "Light, early and unhurried.", text: "Eaten before dark, as Ayurveda has always advised." },
 ];
 const points = [
   ["Millets and seasonal produce", "From the farms around the village."],

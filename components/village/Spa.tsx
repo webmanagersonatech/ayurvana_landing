@@ -11,7 +11,7 @@ export default function Spa() {
   return (
     <section id="spa" className="py-8 lg:py-10 bg-forest text-cream">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-        <div className="relative isolate overflow-hidden p-6 sm:p-10">
+        <div className="relative isolate overflow-hidden py-6 sm:py-10">
           {/* Background image */}
           <img
             src="/images/kolam.webp"
