@@ -21,7 +21,7 @@ export default function Healing() {
         </SectionHead>
         <div className="grid lg:grid-cols-2 gap-10 items-start">
           <Reveal>
-            <Photo src="treatment-courtyard.jpg" alt="Ayurvana treatment courtyard" className="h-[320px] lg:h-[520px]" />
+            <Photo src="yoga_hall.webp" alt="Ayurvana treatment courtyard" className="h-[320px] lg:h-[520px]" />
           </Reveal>
           <div className="grid sm:grid-cols-2 gap-4">
             {programmes.map(([t, d], i) => (

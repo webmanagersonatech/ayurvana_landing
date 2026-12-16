@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import Image from "next/image";
 import {
   FaFacebook,
@@ -31,11 +32,11 @@ const discoverLinks = [
   { label: "Stay programmes", href: "/sonagramam#programmes" },
   { label: "Children & families", href: "/stay#children" },
   { label: "The village", href: "/sonagramam#village" },
-  { label: "Sona Gramam", href: "/sonagramam#gramam" },
-  { label: "Sattvic dining", href: "/experiences#dining" },
-  { label: "Unwind & explore", href: "/experiences#experiences" },
-  { label: "Day trips", href: "/experiences#beyond" },
-  { label: "Pro Shop", href: "/experiences#proshop" },
+  // { label: "Sona Gramam", href: "/sonagramam#gramam" },
+  // { label: "Sattvic dining", href: "/experiences#dining" },
+  // { label: "Unwind & explore", href: "/experiences#experiences" },
+  // { label: "Day trips", href: "/experiences#beyond" },
+  // { label: "Pro Shop", href: "/experiences#proshop" },
 
 ];
 
@@ -96,31 +97,26 @@ export default function Footer() {
         {/* Main footer grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
-          <div className="space-y-6">
+          <div className="space-y-6 flex flex-col items-start text-left">
             <Link href="/" className="flex items-center" aria-label="Ayurvana home">
-              <div className="w-[70px] h-[40px] flex items-center justify-center overflow-hidden">
+              <div className="w-[160px] h-[100px] flex items-center justify-start overflow-hidden">
                 <Image
                   src="/images/Ayurvana.webp"
                   alt="Ayurvana Logo"
-                  width={70}
-                  height={40}
-                  className="w-full h-full object-contain"
+                  width={160}
+                  height={100}
+                  className="w-full h-full object-contain object-left"
                 />
               </div>
-              <span className="text-2xl font-serif font-bold tracking-wide">AyurVana</span>
             </Link>
 
             <p className="text-white/60 text-sm leading-relaxed max-w-xs">
               Come for the treatment.
               <br />
               <span className="text-gold-light">Stay for the village.</span>
-              <br />
-              Leave as someone you recognise.
             </p>
 
-
-
-            <div className="flex gap-3">
+            <div className="flex gap-3 justify-start">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}

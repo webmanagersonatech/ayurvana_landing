@@ -37,7 +37,7 @@ export default function Spa() {
           </div>
         </div>
         <Reveal>
-          <Photo src="spa.jpg" alt="Ayurvana spa treatment space" className="h-[360px] lg:h-[690px]" />
+          <Photo src="a3.webp" alt="Ayurvana spa treatment space" className="h-[360px] lg:h-[690px]" />
         </Reveal>
       </div>
     </section>

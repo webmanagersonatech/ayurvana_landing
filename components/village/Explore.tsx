@@ -6,11 +6,11 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Moti
 import { IMG } from "./ui";
 
 const tiles = [
-  ["/wellness", "treatment-courtyard.jpg", "Wellness", "Ayurveda, spa, She Health and yoga."],
-  ["/experiences", "dining-hall.jpg", "Life at Ayurvana", "Sattvic dining, pond, amphitheatre and Pro Shop."],
-  ["/stay", "cottage-exterior.jpg", "Rooms & cottages", "Where you stay, and the tariff."],
-  ["/sonagramam", "sona-gramam.jpg", "Sona Gramam", "The village, craft, cottage design and furniture."],
-  ["/day", "pond-dusk.jpg", "A day at Ayurvana", "An illustrative daily rhythm."],
+  ["/wellness", "treatment_room_interior_02.webp", "Wellness", "Ayurveda, spa, She Health and yoga."],
+  ["/experiences", "site_view_01.webp", "Life at Ayurvana", "Sattvic dining, pond, amphitheatre and Pro Shop."],
+  ["/stay", "cottages_luxury_room_01.webp", "Rooms & cottages", "Where you stay, and the tariff."],
+  ["/sonagramam", "sona-entrance.webp", "Sona Gramam", "The village, craft, cottage design and furniture."],
+  ["/day", "Ayurvana _Entrance.webp", "A day at Ayurvana", "An illustrative daily rhythm."],
 ];
 
 const last = tiles.length - 1;
