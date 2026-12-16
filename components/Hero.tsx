@@ -36,16 +36,17 @@ const slides = [
   { src: "/images/ayurvana/site_plan_night_view.webp", alt: "Ayurvana view 4" },
 ];
 
-const SLIDE_TIME = 5500; // ms between changes
-const HIDE_TIME = 1.6; // seconds the 3D hide takes
+const SLIDE_TIME = 6000; // ms between changes
+const HIDE_TIME = 1.8; // seconds the curtain takes
 
-// How each image leaves (same order as `slides`)
+// How each image hides: inset(top right bottom left)
 const exits = [
-  { origin: "0% 50%", to: { rotateY: -75, scale: 1.15 } }, // door opens left
-  { origin: "50% 0%", to: { rotateX: 75, scale: 1.15 } }, // flips up
-  { origin: "100% 50%", to: { rotateY: 75, scale: 1.15 } }, // door opens right
-  { origin: "50% 50%", to: { rotateZ: 4, scale: 1.7 } }, // zooms through camera
+  "inset(0% 100% 0% 0%)", // wipes to the left
+  "inset(0% 0% 100% 0%)", // wipes upward
+  "inset(0% 0% 0% 100%)", // wipes to the right
+  "inset(100% 0% 0% 0%)", // wipes downward
 ];
+const FULL = "inset(0% 0% 0% 0%)";
 
 function HeroSlider() {
   const [{ active, prev }, setSlide] = useState<{ active: number; prev: number | null }>({
@@ -72,7 +73,7 @@ function HeroSlider() {
     };
   }, [active]);
 
-  const flat = { rotateX: 0, rotateY: 0, rotateZ: 0 };
+  const flat = { rotateX: 0, rotateY: 0, x: "0%" };
 
   return (
     <div className="absolute inset-0 isolate z-0 overflow-hidden [perspective:1400px]">
@@ -85,37 +86,38 @@ function HeroSlider() {
           animate = {
             ...flat,
             opacity: 1,
-            scale: reduceMotion ? 1 : [1.18, 1.02],
+            clipPath: FULL,
+            scale: reduceMotion ? 1 : [1.16, 1.02],
             transition: {
               default: { duration: 0 },
-              scale: { duration: reduceMotion ? 0 : SLIDE_TIME / 1000 + HIDE_TIME, ease: "easeOut" },
+              scale: {
+                duration: reduceMotion ? 0 : SLIDE_TIME / 1000 + HIDE_TIME,
+                ease: [0.22, 1, 0.36, 1],
+              },
             },
           };
         } else if (leaving) {
           animate = {
             ...flat,
-            ...(reduceMotion ? {} : exits[i % exits.length].to),
-            opacity: 0,
-            transition: {
-              duration: HIDE_TIME,
-              ease: [0.7, 0, 0.25, 1],
-              opacity: { duration: HIDE_TIME * 0.45, delay: HIDE_TIME * 0.55 },
-            },
+            opacity: reduceMotion ? 0 : 1,
+            clipPath: reduceMotion ? FULL : exits[i % exits.length],
+            scale: reduceMotion ? 1 : 1.1,
+            transition: { duration: HIDE_TIME, ease: [0.76, 0, 0.24, 1] },
           };
         } else {
-          animate = { ...flat, opacity: 0, scale: 1.18, transition: { duration: 0 } };
+          animate = { ...flat, opacity: 0, clipPath: FULL, scale: 1.16, transition: { duration: 0 } };
         }
 
         return (
           <motion.div
             key={slide.src}
-            className="absolute inset-0 will-change-transform [backface-visibility:hidden]"
+            className="absolute inset-0 will-change-[transform,opacity,clip-path] [backface-visibility:hidden]"
             initial={{ opacity: i === 0 ? 1 : 0 }}
             animate={animate}
             style={{
               // leaving image stays on top; next image is already full-screen under it
               zIndex: leaving ? 2 : showing ? 1 : 0,
-              transformOrigin: leaving ? exits[i % exits.length].origin : "50% 50%",
+              transformOrigin: "50% 50%",
             }}
             aria-hidden={!showing}
           >
