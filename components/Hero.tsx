@@ -30,9 +30,10 @@ const links = { wellness: "/wellness", stay: "/stay", discover: "#about" };
 
 // Your 4 hero images (put them in /public/images)
 const slides = [
-  { src: "/images/hero-1.webp", alt: "Ayurvana village pond at dusk" },
   { src: "/images/ayurvana/site_view_01.webp", alt: "Ayurvana view 2" },
   { src: "/images/ayurvana/dining_block_interior_01.webp", alt: "Ayurvana view 3" },
+  { src: "/images/hero-1.webp", alt: "Ayurvana village pond at dusk" },
+
   { src: "/images/ayurvana/site_plan_night_view.webp", alt: "Ayurvana view 4" },
 ];
 
