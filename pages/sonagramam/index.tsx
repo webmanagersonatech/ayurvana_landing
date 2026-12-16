@@ -425,7 +425,7 @@ export default function SonaGramaPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto"
+            className="fixed inset-0 z-[1200] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm"
             onClick={handleModalClick}
             onKeyDown={handleKeyDown}
             role="dialog"
@@ -442,7 +442,7 @@ export default function SonaGramaPage() {
                 stiffness: 300,
                 duration: 0.4
               }}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-4xl rounded-2xl"
             >
               {/* Close Button */}
               <motion.button
@@ -457,13 +457,16 @@ export default function SonaGramaPage() {
               </motion.button>
 
               {/* Booking Form with Auto-filled Data */}
-              <AyurvedicBookingForm
-                onSearch={handleBookingSubmit}
-                variant="full"
-                showDatePicker={true}
-                theme="light"
-                className="w-full"
-              />
+              {/* Only this area scrolls, so the close button stays visible */}
+              <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl">
+                <AyurvedicBookingForm
+                  onSearch={handleBookingSubmit}
+                  variant="full"
+                  showDatePicker={true}
+                  theme="light"
+                  className="w-full"
+                />
+              </div>
             </motion.div>
           </motion.div>
         )}

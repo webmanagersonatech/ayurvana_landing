@@ -50,7 +50,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
       {children}
 
       {isOpen && (
-        <div className="fixed inset-0 z-[999] overflow-y-auto">
+        <div className="fixed inset-0 z-[1200]">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
@@ -58,8 +58,8 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
           />
 
           {/* Modal Container */}
-          <div className="relative min-h-screen flex items-center justify-center p-4">
-            <div className="relative bg-cream-light rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="relative flex h-full items-center justify-center p-3 sm:p-4">
+            <div className="relative w-full max-w-4xl rounded-2xl bg-cream-light shadow-2xl">
               {/* Close Button */}
               <button
                 onClick={closeBookingModal}
@@ -72,7 +72,10 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
               </button>
 
               {/* Booking Form */}
-              <AyurvedicBookingForm onClose={closeBookingModal} contextLabel={contextLabel} />
+              {/* Only this area scrolls, so the close button stays visible */}
+              <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl">
+                <AyurvedicBookingForm onClose={closeBookingModal} contextLabel={contextLabel} />
+              </div>
             </div>
           </div>
         </div>

@@ -789,7 +789,7 @@ export const AyurvedicBookingForm: React.FC<BookingFormProps> = ({
             {/* Form Content */}
             <div className="relative">
                 {/* Header */}
-                <div className={`relative px-6 pt-6 pb-4 text-center border-b ${isDark
+                <div className={`relative px-14 pt-6 pb-4 text-center border-b ${isDark
                     ? 'border-[#4a3b33]'
                     : 'border-forest/10'
                     }`}>

@@ -29,6 +29,7 @@ const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600"
 const links = { wellness: "/wellness", stay: "/stay", discover: "#about" };
 
 // Your 4 hero images (put them in /public/images)
+
 const slides = [
   { src: "/images/ayurvana/site_view_01.webp", alt: "Ayurvana view 2" },
   { src: "/images/ayurvana/dining_block_interior_01.webp", alt: "Ayurvana view 3" },
@@ -327,7 +328,7 @@ export default function Hero() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 30 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-2xl"
+              className="relative w-full max-w-4xl rounded-2xl"
             >
               <button
                 type="button"
@@ -338,14 +339,17 @@ export default function Hero() {
                 <X className="h-5 w-5 text-forest-dark" />
               </button>
 
-              <AyurvedicBookingForm
-                onSearch={handleBookingSubmit}
-                initialData={prefillData || undefined}
-                variant="full"
-                showDatePicker={true}
-                theme="light"
-                className="w-full"
-              />
+              {/* Only this area scrolls, so the close button stays visible */}
+              <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl">
+                <AyurvedicBookingForm
+                  onSearch={handleBookingSubmit}
+                  initialData={prefillData || undefined}
+                  variant="full"
+                  showDatePicker={true}
+                  theme="light"
+                  className="w-full"
+                />
+              </div>
             </motion.div>
           </motion.div>
         )}
