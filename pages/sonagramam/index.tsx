@@ -317,7 +317,7 @@ export default function SonaGramaPage() {
       <Village />
       <SonaGramam />
       <Cottage />
-      <Furniture />
+      {/* <Furniture /> */}
       <Programmes />
  <motion.div
           initial="hidden"

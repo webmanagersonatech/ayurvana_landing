@@ -21,6 +21,33 @@ const idFromHash = (hash: string) => {
   return m && pillars.some((p) => p[4] === m[1]) ? m[1] : null;
 };
 
+function Details({ pillar }: { pillar: (typeof pillars)[number] }) {
+  const [title, tagline, body, catalogue] = pillar;
+  return (
+    <motion.div
+      key={pillar[4]}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+    >
+      <h3 className="hidden lg:block font-serif text-4xl text-cream">{title}</h3>
+      <p className="font-serif italic text-lg text-gold-light lg:mt-2">{tagline}</p>
+      <p className="mt-5 text-[15px] leading-7 text-white/80">{body}</p>
+
+      <div className="mt-7 border-t border-white/10 pt-6">
+        <p className="text-[11px] tracking-[0.2em] uppercase text-gold-light">From the catalogue</p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {catalogue.split(" · ").map((item) => (
+            <li key={item} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/75">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Pillars() {
   const router = useRouter();
   const [active, setActive] = useState<string | null>(null);
@@ -28,94 +55,99 @@ export default function Pillars() {
   /* Wheel on the home page links to /wellness#pillar-<id>; follow that hash,
      both on first load and on client-side navigation. */
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
     const sync = () => {
       const id = idFromHash(window.location.hash);
       setActive(id);
+      clearTimeout(timer);
       if (id) {
-        // the chosen card is now first, so bring the section top into view
-        setTimeout(() => {
-          document.getElementById("pillars")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        timer = setTimeout(() => {
+          const desktop = window.matchMedia("(min-width: 1024px)").matches;
+          document
+            .getElementById(desktop ? "pillars" : `pillar-${id}`)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 60);
       }
     };
     sync();
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", sync);
+    };
   }, [router.asPath]);
 
   const choose = useCallback((id: string | null) => {
     setActive(id);
     const url = window.location.pathname + window.location.search + (id ? `#pillar-${id}` : "#pillars");
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(window.history.state, "", url);
   }, []);
 
-  // chosen pillar first, the other nine keep their order behind it
-  const ordered = active
-    ? [...pillars].sort((a, b) => (a[4] === active ? -1 : b[4] === active ? 1 : 0))
-    : pillars;
-  const number = (id: string) => String(pillars.findIndex((p) => p[4] === id) + 1).padStart(2, "0");
-  const activeTitle = pillars.find((p) => p[4] === active)?.[0];
+  // desktop always shows one pillar; mobile starts with all closed
+  const selected = pillars.find((p) => p[4] === active) ?? pillars[0];
 
   return (
-    <section id="pillars" className="py-8 lg:py-10 bg-[#27352F] text-cream">
+    <section id="pillars" className="py-14 lg:py-20 bg-[#27352F] text-cream">
       <div className="max-w-7xl mx-auto px-6">
-        <SectionHead
-          dark
-          eyebrow=""
-          lead=""
-        >
-         The ten pillars of care
+        <SectionHead dark eyebrow="" lead="">
+          The ten pillars of care
         </SectionHead>
 
-        {active && (
-          <div className="mb-5 flex flex-wrap items-center gap-3 text-xs tracking-[0.18em] uppercase text-gold-light">
-            <span>Showing: {activeTitle}</span>
-            <button
-              type="button"
-              onClick={() => choose(null)}
-              className="rounded-full border border-gold-light px-4 py-1.5 hover:bg-gold-light hover:text-[#27352F] transition-colors"
-            >
-              Show all ten
-            </button>
-          </div>
-        )}
+        <div className="mt-8 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-14 items-start">
+          <ul className="border-t border-white/10">
+            {pillars.map((p, i) => {
+              const id = p[4];
+              const current = selected[4] === id;
+              const open = active === id;
+              return (
+                <li key={id} id={`pillar-${id}`} className="border-b border-white/10 scroll-mt-24">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => {
+                      const desktop = window.matchMedia("(min-width: 1024px)").matches;
+                      choose(open && !desktop ? null : id);
+                    }}
+                    className={`group flex w-full items-center gap-4 py-4 text-left border-l-2 pl-4 pr-2 transition-colors
+                      focus:outline-none focus-visible:ring-1 focus-visible:ring-gold-light
+                      ${open ? "border-l-gold-light bg-white/5" : "border-l-transparent hover:bg-white/[0.03]"}
+                      ${current ? "lg:border-l-gold-light lg:bg-white/5" : ""}`}
+                  >
+                    <span className="w-6 text-[11px] tracking-[0.15em] text-gold-light">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`flex-1 font-serif text-xl transition-colors ${
+                        open ? "text-cream" : "text-white/65 group-hover:text-cream"
+                      } ${current ? "lg:text-cream" : ""}`}
+                    >
+                      {p[0]}
+                    </span>
+                    <span
+                      aria-hidden
+                      className={`text-gold-light transition-transform duration-300 lg:rotate-0 ${open ? "rotate-90" : ""}`}
+                    >
+                      →
+                    </span>
+                  </button>
+                  {open && (
+                    <div className="lg:hidden px-5 pt-3 pb-7">
+                      <Details pillar={p} />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
 
-        <div className="grid md:grid-cols-2 gap-5">
-          {ordered.map(([title, tagline, body, catalogue, id]) => {
-            const isActive = active === id;
-            const dimmed = active !== null && !isActive;
-            return (
-              <motion.div
-                key={id}
-                layout="position"
-                transition={{ type: "spring", stiffness: 160, damping: 24 }}
-                className={isActive ? "md:col-span-2" : ""}
-              >
-                <article
-                  id={`pillar-${id}`}
-                  onClick={dimmed ? () => choose(id) : undefined}
-                  className={`ui-card-dark on-dark h-full transition-all duration-500 ${
-                    isActive ? "!border-gold-light bg-white/5" : ""
-                  } ${
-                    dimmed
-                      ? "opacity-40 blur-[3px] scale-[0.98] cursor-pointer hover:opacity-70 hover:blur-[1px]"
-                      : ""
-                  }`}
-                >
-                  <p className="text-xs tracking-[0.2em] uppercase mb-3 text-gold-light">{number(id)}</p>
-                  <h3 className="card-title">{title}</h3>
-                  <p className="font-serif italic text-gold-light mt-1 mb-3">{tagline}</p>
-                  <p className="card-text">{body}</p>
-                  <p className="mt-4 text-xs leading-relaxed text-white/70">
-                    <b className="tracking-[0.18em] uppercase text-gold-light font-medium">From the catalogue </b>
-                    {catalogue}
-                  </p>
-                </article>
-              </motion.div>
-            );
-          })}
+          <div className="hidden lg:block sticky top-28 rounded-2xl border border-white/10 bg-white/[0.04] p-10">
+            <Details key={selected[4]} pillar={selected} />
+          </div>
         </div>
-        <p className="mt-10 font-serif italic text-2xl text-gold-light">Nothing here is sold. Everything here is prescribed.</p>
+
+        <div className="mt-14 text-center">
+          <p className="font-serif italic text-2xl text-gold-light">Nothing here is sold. Everything here is prescribed.</p>
+        </div>
         <Note dark>
           Every pillar is prescribed after consultation, never sold off a menu. Ayurvana offers supportive and
           complementary care under qualified practitioners; outcomes vary between individuals, and guests on prescribed

@@ -28,11 +28,11 @@ const exploreLinks = [
 const discoverLinks = [
   { label: "Rooms & cottages", href: "/stay" },
   { label: "Cottage design", href: "/sonagramam#cottage-design" },
-  { label: "Bespoke furniture", href: "/sonagramam#furniture" },
+  // { label: "Bespoke furniture", href: "/sonagramam#furniture" },
   { label: "Stay programmes", href: "/sonagramam#programmes" },
   { label: "Children & families", href: "/stay#children" },
   { label: "The village", href: "/sonagramam#village" },
-  // { label: "Sona Gramam", href: "/sonagramam#gramam" },
+  { label: "Sona Gramam", href: "/sonagramam#gramam" },
   // { label: "Sattvic dining", href: "/experiences#dining" },
   // { label: "Unwind & explore", href: "/experiences#experiences" },
   // { label: "Day trips", href: "/experiences#beyond" },
