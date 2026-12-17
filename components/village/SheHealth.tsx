@@ -9,7 +9,7 @@ const items = [
 export default function SheHealth() {
   return (
     <section id="she" className="py-8 lg:py-10 bg-cream-light">
-      <div className="max-w-7xl mx-auto px-8 lg:px-12 grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
+      <div className="max-w-7xl mx-auto px-8  grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
         <Reveal className="h-full">
           <Photo
             src="she-health.jpg"
