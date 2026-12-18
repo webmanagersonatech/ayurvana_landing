@@ -55,7 +55,7 @@ export default function Stay() {
                 <tr key={a} className="border-t border-line">
                   <td className="p-4 font-medium text-text-dark">{a}</td>
                   <td className="p-4 text-text-muted">{b}</td>
-                  <td className="p-4 text-right font-serif text-lg text-forest">{c}</td>
+                  <td className="p-4 text-right font-serif text-lg text-forest">-</td>
                 </tr>
               ))}
             </tbody>

@@ -10,7 +10,7 @@ const tiles = [
   ["/experiences", "site_view_01.webp", "Life at Ayurvana", "Sattvic dining, pond, amphitheatre and Pro Shop."],
   ["/stay", "cottages_luxury_room_01.webp", "Rooms & cottages", "Where you stay, and the tariff."],
   ["/sonagramam", "sona-entrance.webp", "Sona Gramam", "The village, craft, cottage design and furniture."],
-  ["/day", "Ayurvana _Entrance.webp", "A day at Ayurvana", "An illustrative daily rhythm."],
+  ["/day", "a3.webp", "A day at Ayurvana", "An illustrative daily rhythm."],
 ];
 
 const last = tiles.length - 1;

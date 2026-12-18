@@ -6,34 +6,34 @@ import { useBookingModal } from "../context/BookingModalContext";
 interface Room {
   name: string;
   basis: string;
-  price: string;
+  price?: string;
 }
 
 const rooms: Room[] = [
   {
     name: "She Room and He Room",
     basis: "Per bed, shared room",
-    price: "₹4,500",
+    // price: "₹4,500",
   },
   {
     name: "Room, shared occupancy",
     basis: "Per person",
-    price: "₹6,000",
+    // price: "₹6,000",
   },
   {
     name: "Room, double occupancy",
     basis: "Per room, two guests",
-    price: "₹12,000",
+    // price: "₹12,000",
   },
   {
     name: "Room, single occupancy",
     basis: "Per room, one guest",
-    price: "₹13,000",
+    // price: "₹13,000",
   },
   {
     name: "Premium room",
     basis: "Balcony, terrace, private garden",
-    price: "From ₹15,600",
+    // price: "From ₹15,600",
   },
 ];
 
@@ -67,9 +67,9 @@ export default function Packages() {
                   : "border border-line"
               }`}
             >
-              <div className="bg-forest text-white px-4 py-6">
-                <p className="font-serif text-2xl">{room.price}</p>
-                <p className="text-xs uppercase tracking-widest opacity-80 mt-1">Per night</p>
+              <div className="bg-forest text-white px-4 py-12">
+                {/* <p className="font-serif text-2xl">{room.price}</p>
+                <p className="text-xs uppercase tracking-widest opacity-80 mt-1">Per night</p> */}
               </div>
 
               <div className="flex flex-col flex-1 items-center px-4 pb-5">
